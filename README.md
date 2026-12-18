@@ -1,5 +1,3 @@
-New version next weekend 2026-12-18 - 2026-12-20.
-
 # exceldiff 📊
 
 > **Single-file, 100% local spreadsheet comparison directly in your browser.**
