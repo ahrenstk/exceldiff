@@ -2,7 +2,7 @@
 <html lang="en">
 <!--===========================================================================
     exceldiff
-       - File:    exceldiff.html v2026-12-18
+       - File:    exceldiff.html v2026-12-19
        - License: MIT License (c) 2026 Heinrich Ahrens
        - URL:     https://github.com/ahrenstk/exceldiff
     ===========================================================================
@@ -67,6 +67,10 @@
 
 		<style>
 		    :root {
+		        --bg-main: #ffffff;
+                --bg-secondary: #fcfcfc;
+                --bg-header: #f2f2f2;
+                --bg-sticky: #ffffff;		        
 		        --border-color: #d9d9d9;
 		        --button-text-color: #ffffff;
 		        --color-first-action: #0056b3;
@@ -77,6 +81,7 @@
 		        --highlight-color: rgba(0, 86, 179, 0.08);
 		        --search-highlight-color: #ffd700;
 		        --text-color: #2c3e50;
+                --text-muted: #555555;		        
 		        --zone-first-color: #e02424;
 		        --zone-second-color: #1a56db;
 		        accent-color: var(--color-first-action);
@@ -86,7 +91,7 @@
 		        overscroll-behavior: none;
 		    }
 		    body {
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        color: var(--text-color);
 		        font-family: Arial, sans-serif;
 		        margin: 0;
@@ -94,7 +99,7 @@
 		        padding: 0 0 80px 0;
 		        transition: opacity 0.15s ease-in;
 		        overscroll-behavior: none;
-		    }
+		    }		    
 		    body.is-ready {
 		        opacity: 1;
 		    }
@@ -149,7 +154,7 @@
 		        word-wrap: break-word;
 		    }
 		    th {
-		        background-color: #f2f2f2;
+		        background-color: var(--bg-header);
 		        text-align: center;
 		        white-space: normal;
 		        position: relative !important;
@@ -211,13 +216,13 @@
 		        margin-right: 60px;
 		    }
 		    #status {
-		        color: #555;
+		        color: var(--text-muted);
 		        font-size: 13px;
 		        font-weight: normal;
 		        margin-bottom: 10px;
 		    }
 		    #warnings {
-		        color: #555;
+		        color: var(--text-muted);
 		        font-size: 13px;
 		        font-weight: normal;
 		        margin-top: 20px;
@@ -247,7 +252,7 @@
 		        color: var(--button-text-color);
 		    }
 		    .bottom-container {
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        min-width: max-content;
 		        padding: 0 20px 15px 20px;
 		        display: block;
@@ -336,15 +341,15 @@
 		    }
 		    .custom-table tr.table-filter-row td {
 		        padding: 0;
-		        background-color: #ffffff !important;
+		        background-color: var(--bg-main) !important;
 		        border-bottom: 3px solid var(--border-color) !important;
 		        background-clip: padding-box;
 		    }
 		    .custom-table thead {
 		        position: sticky;
-		        top: 60px;
+		        top: 61px;
 		        z-index: 99;
-		        background-color: #ffffff !important;
+		        background-color: var(--bg-sticky) !important;
 		    }
 		    .custom-table thead th, 
 		    .custom-table thead td {
@@ -352,7 +357,7 @@
 		        z-index: 99;
 		    }
 		    .custom-table th {
-		        background-color: #f2f2f2;
+		        background-color: var(--bg-header);
 		        cursor: pointer;
 		    }
             .meta_disclaimer,
@@ -433,7 +438,7 @@
 		        flex-shrink: 0;
 		        cursor: pointer;
 		        position: relative;
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        display: inline-grid;
 		        place-content: center;
 		    }
@@ -491,7 +496,7 @@
 		        position: sticky;
 		        left: 0;
 		        z-index: 100;
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        padding: 5px 20px 15px 20px;
 		        transition: opacity 0.15s ease-in-out, visibility 0.15s ease-in-out;
 		        width: 100vw;
@@ -527,7 +532,7 @@
 		        align-self: flex-start;
 		    }
 		    .output {
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        border-radius: 4px;
 		        margin-top: 0px;
 		        padding: 5px 0px 10px 0px;
@@ -578,7 +583,7 @@
 		        color: transparent;
 		    }
 		    .search-section-container {
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        min-width: max-content;
 		        width: 100%;
 		        display: block;
@@ -590,7 +595,7 @@
 		        width: 100vw;
 		        max-width: 100vw;
 		        z-index: 101;
-		        background-color: #fff;
+		        background-color: var(--bg-sticky);
 		        padding: 18px 0 8px 0;
 		        height: 60px;
 		        display: flex;
@@ -720,7 +725,7 @@
 		        width: 100%;
 		        height: 110px;
 		        overflow-y: auto;
-		        background: #ffffff !important;
+		        background: var(--bg-main) !important;
 		        background-clip: padding-box;
 		        box-sizing: border-box;
 		        display: flex;
@@ -730,18 +735,17 @@
 		        overscroll-behavior: contain;
 		    }
 		    .text-header {
-		        background-color: #ffffff;
-		        border-bottom: 2px solid var(--border-color);
+		        background-color: var(--bg-sticky);
 		        display: block;
 		        font-weight: bold;
 		        margin-bottom: 8px;
 		        padding: 6px 0;
 		        position: sticky;
-		        top: 49px;
+		        top: 60px;
 		        z-index: 99;
 		    }
 		    .top-container {
-		        background-color: #fff;
+		        background-color: var(--bg-main);
 		        min-width: max-content;
 		        width: 100%;
 		        display: block;
@@ -6167,7 +6171,6 @@
             });
 
         </script>
-
 
        
 <script>
