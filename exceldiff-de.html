@@ -2,7 +2,7 @@
 <html lang="en">
 <!--===========================================================================
     exceldiff
-       - File:    exceldiff-de.html v2026-12-19
+       - File:    exceldiff.html v2026-12-19
        - License: MIT License (c) 2026 Heinrich Ahrens
        - URL:     https://github.com/ahrenstk/exceldiff
     ===========================================================================
@@ -68,20 +68,20 @@
 		<style>
 		    :root {
 		        --bg-main: #ffffff;
-                --bg-secondary: #fcfcfc;
-                --bg-header: #f2f2f2;
-                --bg-sticky: #ffffff;		        
+		        --bg-secondary: #fcfcfc;
+		        --bg-header: #f2f2f2;
+		        --bg-sticky: #ffffff;
 		        --border-color: #d9d9d9;
 		        --button-text-color: #ffffff;
 		        --color-first-action: #0056b3;
 		        --color-second-action: #198754;
-		        --drop-zone-bg-color: #fcfcfc; 
+		        --drop-zone-bg-color: #fcfcfc;
 		        --drop-zone-drag-bg-color: #f3f4f6;
 		        --drop-zone-drag-border-color: #4b5563;
 		        --highlight-color: rgba(0, 86, 179, 0.08);
 		        --search-highlight-color: #ffd700;
 		        --text-color: #2c3e50;
-                --text-muted: #555555;		        
+		        --text-muted: #555555;
 		        --zone-first-color: #e02424;
 		        --zone-second-color: #1a56db;
 		        accent-color: var(--color-first-action);
@@ -99,7 +99,25 @@
 		        padding: 0 0 80px 0;
 		        transition: opacity 0.15s ease-in;
 		        overscroll-behavior: none;
-		    }		    
+		    }
+		    body.dark-mode {
+		        --border-color: #444444;
+		        --text-color: #e0e0e0;
+		        --text-muted: #a0a0a0;
+
+		        --bg-main: #121212;
+		        --bg-secondary: #1e1e1e;
+		        --bg-header: #242424;
+		        --bg-sticky: #1a1a1a;
+
+		        --drop-zone-bg-color: #1a1a1a;
+		        --drop-zone-drag-bg-color: #2d2d2d;
+		        --drop-zone-drag-border-color: #888888;
+		        --highlight-color: rgba(255, 255, 255, 0.05);
+
+		        --zone-first-color: #ff6b6b;
+		        --zone-second-color: #5c7cfa;
+		    }
 		    body.is-ready {
 		        opacity: 1;
 		    }
@@ -134,6 +152,20 @@
 		        font-size: 14px;
 		        margin: 5px 0;
 		    }
+			.main-container {
+				position: sticky;
+				left: 0;
+				z-index: 100;
+				background-color: var(--bg-main);
+				padding: 24px 24px 15px 24px;
+				transition: opacity 0.15s ease-in-out, visibility 0.15s ease-in-out;
+				width: 100vw;
+				max-width: 100vw;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				box-sizing: border-box;
+			}
 		    table {
 		        border-collapse: separate;
 		        border-spacing: 0;
@@ -207,7 +239,7 @@
 		        font-size: 12px;
 		    }
 		    #output-options-container {
-		         margin-top: 10px;
+		        margin-top: 10px;
 		    }
 		    #search-container {
 		        margin-bottom: 5px;
@@ -268,34 +300,34 @@
 		        flex-wrap: wrap;
 		        gap: 8px 12px;
 		    }
-			h3 {
-			    color: #555;
-			    font-size: 18px;
-			    margin: 2px 0 4px 0;
-			}
-			.checkbox-group-column {
-			    display: flex;
-			    flex-direction: column;
-			    gap: 3px;
-			}
-			.options-row {
-			    align-items: center;
-			    display: inline-flex;
-			    gap: 8px; 
-			    width: 100%;
-			}
-			.checkbox-list {
-			    display: flex;
-			    flex-wrap: wrap;
-			    align-items: center;
-			    gap: 3px 10px;
-			}
-			.checkbox-item {
-			    display: inline-flex;
-			    align-items: center;
-			    gap: 4px;
-			    white-space: nowrap;
-			}
+		    h3 {
+		        color: #555;
+		        font-size: 18px;
+		        margin: 2px 0 4px 0;
+		    }
+		    .checkbox-group-column {
+		        display: flex;
+		        flex-direction: column;
+		        gap: 3px;
+		    }
+		    .options-row {
+		        align-items: center;
+		        display: inline-flex;
+		        gap: 8px;
+		        width: 100%;
+		    }
+		    .checkbox-list {
+		        display: flex;
+		        flex-wrap: wrap;
+		        align-items: center;
+		        gap: 3px 10px;
+		    }
+		    .checkbox-item {
+		        display: inline-flex;
+		        align-items: center;
+		        gap: 4px;
+		        white-space: nowrap;
+		    }
 		    .col-move-btn {
 		        color: #888;
 		        cursor: pointer;
@@ -351,7 +383,7 @@
 		        z-index: 99;
 		        background-color: var(--bg-sticky) !important;
 		    }
-		    .custom-table thead th, 
+		    .custom-table thead th,
 		    .custom-table thead td {
 		        background-clip: padding-box;
 		        z-index: 99;
@@ -360,51 +392,26 @@
 		        background-color: var(--bg-header);
 		        cursor: pointer;
 		    }
-            .meta_disclaimer,
-		    .disclaimer {
-		        color: gray;
-		        display: block;
-		        font-size: 14px;
-		        margin-top: 0;
-		        text-align: center;
-		        width: 100%;
-		    }
-		    .drop-instruction {
-		        color: var(--text-color);
-		        font-size: 11px;
-		        line-height: 1.2;
-		        margin: 0;
-		    }
-		    .file-name {
-		        color: #555;
-		        font-size: 11px;
-		        font-style: italic;
-		        line-height: 1.2;
-		        margin-top: 2px;
-		        word-break: break-all;
-		    }
-		    .file-name:empty {
-		        display: none;
-		    }
 		    .file-drop-zone {
 		        align-items: center;
-		        background-color: var(--drop-zone-bg-color);
-		        border: 2px dashed var(--border-color);
-		        border-radius: 6px;
+		        background-color: var(--bg-secondary);
+		        border: 1px dashed var(--border-color);
+		        border-radius: 8px;
 		        cursor: pointer;
 		        display: flex;
 		        flex: 1;
-		        flex-direction: column;
 		        justify-content: center;
-		        min-height: 36px;
-		        padding: 4px 8px;
-		        text-align: center;
-		        transition: background-color 0.15s, border-color 0.15s;
+		        min-height: 42px;
+		        padding: 6px 12px;
+		        box-sizing: border-box;
+		        transition: all 0.2s ease-in-out;
 		    }
 		    .file-drop-zone:hover,
 		    .file-drop-zone.drag-over {
 		        background-color: var(--drop-zone-drag-bg-color);
-		        border-color: var(--drop-zone-drag-border-color);
+		        border-style: solid;
+		        transform: translateY(-1px);
+		        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 		    }
 		    .file-drop-zone.zone-first {
 		        border-color: var(--zone-first-color);
@@ -412,18 +419,44 @@
 		    .file-drop-zone.zone-second {
 		        border-color: var(--zone-second-color);
 		    }
-		    .file-upload-group {
-		        align-items: center;
-		        align-self: flex-start;
+		    .drop-content-wrapper {
 		        display: flex;
-		        gap: 12px;
-		        margin: 15px 0 15px 0;
-		        max-width: 740px;
+		        flex-direction: column;
+		        align-items: center;
+		        gap: 2px;
 		        width: 100%;
 		    }
+		    .drop-instruction {
+		        color: var(--text-color);
+		        font-size: 11px;
+		        font-weight: 600;
+		        line-height: 1.2;
+		    }
+		    .file-name {
+		        color: var(--text-muted);
+		        font-size: 10.5px;
+		        line-height: 1.2;
+		        max-width: 100%;
+		        overflow: hidden;
+		        text-overflow: ellipsis;
+		        white-space: nowrap;
+		    }
+		    .file-name:empty {
+		        display: none;
+		    }
+			.file-upload-group {
+			    align-items: center;
+			    display: flex;
+			    flex: 1;
+			    gap: 10px;
+			    margin: 0;
+			    max-width: 740px;
+			    min-width: 320px;
+			    width: 100%;
+			}
 		    .file-upload-input {
 		        display: none;
-		    }            
+		    }
 		    .filter-active {
 		        border: 1px solid var(--color-first-action) !important;
 		        border-radius: 4px !important;
@@ -473,7 +506,7 @@
 		        text-overflow: ellipsis;
 		        white-space: nowrap;
 		        min-width: 0;
-		    }            
+		    }
 		    .hidden {
 		        display: none !important;
 		    }
@@ -492,28 +525,42 @@
 		        width: 100%;
 		        display: block;
 		    }
-		    .main-container {
-		        position: sticky;
-		        left: 0;
-		        z-index: 100;
-		        background-color: var(--bg-main);
-		        padding: 5px 20px 15px 20px;
-		        transition: opacity 0.15s ease-in-out, visibility 0.15s ease-in-out;
-		        width: 100vw;
-		        max-width: 100vw;
-		        display: flex;
-		        flex-direction: column;
-		        align-items: center;
-		        box-sizing: border-box;
-		    }			
-		    .main-container h1 {
-		        color: var(--text-color);
-		        font-size: 22px;
-		        margin-bottom: 2px;
-		        margin-top: 0;
-		        text-align: center;
-		        width: 100%;
-		    }
+			.header-brand-container {
+			    flex: 0 0 auto;
+			    margin-bottom: 0;
+			    text-align: left;
+			    width: auto;
+			}
+			.brand-text-group {
+				display: flex;
+				flex-direction: column;
+				gap: 1px;
+			}
+			
+			.main-container h1 {
+				color: var(--text-color);
+				font-size: 19px;
+				font-weight: 700;
+				letter-spacing: -0.5px;
+				margin: 0;
+				line-height: 1.2;
+			}
+			
+			.meta-title-sub {
+				color: var(--text-muted);
+				font-size: 13px;
+				font-weight: 400;
+			}
+			
+			.meta_disclaimer,
+			.disclaimer {
+				color: var(--text-muted);
+				display: block;
+				font-size: 10.5px;
+				margin-top: 1px;
+				opacity: 0.85;
+				line-height: 1.2;
+			}
 		    #key-column-container .options-row {
 		        width: auto;
 		    }
@@ -662,22 +709,52 @@
 		        filter: none;
 		        outline: 1.5px solid #999;
 		    }
+		    .switch-container {
+		        display: inline-block;
+		        flex: 0 0 auto;
+		        position: relative;
+		        user-select: none;
+		    }
+		    .switch-label {
+		        align-items: center;
+		        background-color: var(--bg-secondary);
+		        border: 1px solid var(--border-color);
+		        border-radius: 20px;
+		        cursor: pointer;
+		        display: flex;
+		        height: 24px;
+		        justify-content: space-between;
+		        padding: 0;
+		        position: relative;
+		        transition: all 0.2s ease-in-out;
+		        width: 110px;
+		    }
 		    .switch-button {
 		        background-color: var(--color-first-action);
-		        border-radius: 12px;
-		        height: 24px;
+		        border-radius: 18px;
+		        height: 20px;
 		        left: 2px;
 		        position: absolute;
-		        top: 2px;
-		        transition: transform 0.2s ease-in-out;
-		        width: 76px;
+		        top: 1px;
+		        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+		        width: 51px;
 		        z-index: 1;
+		        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+		    }
+		    .switch-text {
+		        color: var(--text-muted);
+		        font-size: 10px;
+		        font-weight: 600;
+		        text-align: center;
+		        transition: color 0.2s;
+		        width: 50%;
+		        z-index: 2;
 		    }
 		    .switch-checkbox {
 		        display: none;
 		    }
 		    .switch-checkbox:checked + .switch-label .switch-button {
-		        transform: translateX(80px);
+		        transform: translateX(53px);
 		    }
 		    .switch-checkbox:not(:checked) + .switch-label .switch-text-left,
 		    .switch-checkbox:checked + .switch-label .switch-text-right {
@@ -692,35 +769,7 @@
 		    .switch-checkbox:disabled + .switch-label .switch-button {
 		        background-color: #999;
 		    }
-		    .switch-container {
-		        display: inline-block;
-		        flex: 0 0 auto;
-		        position: relative;
-		        user-select: none;
-		    }
-		    .switch-label {
-		        align-items: center;
-		        background-color: #f0f0f0;
-		        border: 1px solid var(--border-color);
-		        border-radius: 14px;
-		        cursor: pointer;
-		        display: flex;
-		        height: 28px;
-		        justify-content: space-between;
-		        padding: 0;
-		        position: relative;
-		        transition: background-color 0.2s;
-		        width: 160px;
-		    }
-		    .switch-text {
-		        color: #555;
-		        font-size: 11px;
-		        font-weight: normal;
-		        text-align: center;
-		        transition: color 0.2s;
-		        width: 50%;
-		        z-index: 2;
-		    }
+
 		    .table-filter-scroll-container {
 		        width: 100%;
 		        height: 110px;
@@ -749,7 +798,39 @@
 		        min-width: max-content;
 		        width: 100%;
 		        display: block;
-		    }			
+		    }
+			.top-header-row {
+				align-items: center;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 24px;
+				justify-content: center;
+				margin: 0 auto 16px auto;
+				max-width: 1100px;
+				width: 100%;
+			}
+			
+
+			.header-brand-container {
+				align-items: center;
+				background-color: var(--bg-secondary);
+				border: 1px solid var(--border-color);
+				border-radius: 12px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+				display: flex;
+				flex: 0 0 auto;
+				gap: 16px;
+				padding: 10px 18px;
+				text-align: left;
+				width: auto;
+			}
+            .app-logo {
+	            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='3.5' y='7.5' width='18' height='24' rx='3.5' fill='%23d92020' fill-opacity='.12' stroke='%23d92020' stroke-width='2'/%3E%3Cpath d='M3.5 14.5h11M3.5 20.5h11M3.5 26.5h11M9.5 7.5v24' stroke='%23d92020' stroke-width='1.5' stroke-opacity='.65'/%3E%3Crect x='14.5' y='4.5' width='18' height='24' rx='3.5' fill='%231a56db' fill-opacity='.12' stroke='%231a56db' stroke-width='2'/%3E%3Cpath d='M14.5 11.5h18M14.5 17.5h18M14.5 23.5h18M22.5 4.5v24' stroke='%231a56db' stroke-width='1.5' stroke-opacity='.7'/%3E%3C/svg%3E") center / contain no-repeat;
+	            display: inline-block;
+	            flex: 0 0 auto;
+            	height: 34px;
+	            width: 34px;
+            }
 		    .col-toggle-btn {
 		        position: absolute !important;
 		        right: 2px !important;
@@ -801,36 +882,48 @@
 		    }
 		</style>
 
+
     </head>
     <body>
-        <div class="page-wrapper">
-            <div class="top-container">
-                <div class="main-container">
-                    <h1>exceldiff - <span id="meta_title"></span></h1>
-                    <div id="meta_disclaimer" class="meta_disclaimer"></div>
-                    <div class="file-upload-group">
-                        <div id="drop-zone-1" class="file-drop-zone zone-first">
-                            <input type="file" id="file1" class="file-upload-input" accept=".xlsx, .ods, .csv, .txt">
-                            <span id="file1_label" class="drop-instruction"></span>
-                            <span id="file1-name" class="file-name"></span>
-                        </div>
-                        <div id="drop-zone-2" class="file-drop-zone zone-second" tabindex="0" role="button" aria-describedby="file2-name">
-                            <input type="file" id="file2" class="file-upload-input" accept=".xlsx, .ods, .csv, .txt" required tabindex="-1">
-                            <span class="drop-icon" aria-hidden="true"></span>
-                            <span class="drop-text">
-                                <span id="file2_label" class="drop-instruction"></span>
-                                <span id="file2-name" class="file-name"></span>
-                            </span>
-                        </div>
-                        <div class="switch-container" title="Text encoding for CSV/TXT files">
-                            <input type="checkbox" id="encoding-toggle" class="switch-checkbox" aria-label="Use ANSI (Windows-1252) instead of UTF-8">
-                            <label for="encoding-toggle" class="switch-label">
-                                <span class="switch-text switch-text-left">UTF-8</span>
-                                <span class="switch-button"></span>
-                                <span class="switch-text switch-text-right">ANSI</span>
-                            </label>
-                        </div>
-                    </div>
+        
+
+		<div class="page-wrapper">
+			<div class="top-container">
+				<div class="main-container">
+					<div class="top-header-row">
+						<div class="header-brand-container">
+							<span class="app-logo" aria-hidden="true"></span>
+							<div class="brand-text-group">
+								<h1>exceldiff <span id="meta_title" class="meta-title-sub"></span></h1>
+								<div id="meta_disclaimer" class="meta_disclaimer"></div>
+							</div>
+						</div>
+						<div class="file-upload-group">
+							<div id="drop-zone-1" class="file-drop-zone zone-first">
+								<input type="file" id="file1" class="file-upload-input" accept=".xlsx, .ods, .csv, .txt">
+								<div class="drop-content-wrapper">
+									<span id="file1_label" class="drop-instruction"></span>
+									<span id="file1-name" class="file-name"></span>
+								</div>
+							</div>
+							<div id="drop-zone-2" class="file-drop-zone zone-second" tabindex="0" role="button" aria-describedby="file2-name">
+								<input type="file" id="file2" class="file-upload-input" accept=".xlsx, .ods, .csv, .txt" required tabindex="-1">
+								<div class="drop-content-wrapper">
+									<span id="file2_label" class="drop-instruction"></span>
+									<span id="file2-name" class="file-name"></span>
+								</div>
+							</div>
+							<div class="switch-container" title="Text encoding for CSV/TXT files">
+								<input type="checkbox" id="encoding-toggle" class="switch-checkbox" aria-label="Use ANSI (Windows-1252) instead of UTF-8">
+								<label for="encoding-toggle" class="switch-label">
+									<span class="switch-text switch-text-left">UTF-8</span>
+									<span class="switch-button"></span>
+									<span class="switch-text switch-text-right">ANSI</span>
+								</label>
+							</div>
+						</div>
+					</div>
+
                     <div class="options-wrapper">
                         <div class="settings-panel">
                             <div id="key-column-container" class="checkbox-container checkbox-group-column hidden">
@@ -920,7 +1013,7 @@
 
             class App {
                 static Config = Object.freeze({
-                    LANG: "de",
+                    LANG: "en",
                     COLUMN_DELIMITER: ";",
                     VALUE_DELIMITER: "~",
                     DUPLICATE_DELIMITER: "#",
@@ -6171,6 +6264,16 @@
             });
 
         </script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/read-excel-file@9.x/bundle/read-excel-file.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.3/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/txml@6.0.0/dist/txml.min.js"></script>
+
+
+</body>
+</html>
 
        
 <script>
