@@ -2,7 +2,7 @@
 <html lang="en">
 <!--===========================================================================
     exceldiff
-       - File:    exceldiff.html v2026-12-19
+       - File:    exceldiff.html v2026-12-20
        - License: MIT License (c) 2026 Heinrich Ahrens
        - URL:     https://github.com/ahrenstk/exceldiff
     ===========================================================================
@@ -135,7 +135,7 @@
 		    }
 		    button {
 		        border: none;
-		        border-radius: 4px;
+		        border-radius: 6px;
 		        cursor: pointer;
 		        flex: 0 0 auto;
 		        padding: 10px 20px;
@@ -222,7 +222,7 @@
 		    #expand-all-cols-btn {
 		        background: #e5e5e5;
 		        border: 1px solid #ccc;
-		        border-radius: 3px;
+		        border-radius: 6px;
 		        color: #777;
 		        cursor: pointer;
 		        font-size: 11px;
@@ -377,12 +377,13 @@
 		        border-bottom: 3px solid var(--border-color) !important;
 		        background-clip: padding-box;
 		    }
-		    .custom-table thead {
-		        position: sticky;
-		        top: 61px;
-		        z-index: 99;
-		        background-color: var(--bg-sticky) !important;
-		    }
+			.custom-table thead {
+			    position: sticky;
+			    top: 60px;
+			    z-index: 99;
+			    background-color: var(--bg-sticky) !important;
+			    box-shadow: 0 -1px 0 var(--bg-sticky);
+			}
 		    .custom-table thead th,
 		    .custom-table thead td {
 		        background-clip: padding-box;
@@ -395,23 +396,24 @@
 		    .file-drop-zone {
 		        align-items: center;
 		        background-color: var(--bg-secondary);
-		        border: 1px dashed var(--border-color);
-		        border-radius: 8px;
+		        border: 1.5px dashed var(--border-color);
+		        border-radius: 10px;
 		        cursor: pointer;
 		        display: flex;
 		        flex: 1;
 		        justify-content: center;
-		        min-height: 42px;
-		        padding: 6px 12px;
+		        min-height: 46px;
+		        padding: 8px 16px;
 		        box-sizing: border-box;
-		        transition: all 0.2s ease-in-out;
+		        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 		    }
 		    .file-drop-zone:hover,
 		    .file-drop-zone.drag-over {
 		        background-color: var(--drop-zone-drag-bg-color);
 		        border-style: solid;
-		        transform: translateY(-1px);
-		        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+		        border-width: 1.5px;
+		        transform: translateY(-1.5px);
+		        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 		    }
 		    .file-drop-zone.zone-first {
 		        border-color: var(--zone-first-color);
@@ -428,18 +430,19 @@
 		    }
 		    .drop-instruction {
 		        color: var(--text-color);
-		        font-size: 11px;
+		        font-size: 11.5px;
 		        font-weight: 600;
 		        line-height: 1.2;
 		    }
 		    .file-name {
 		        color: var(--text-muted);
-		        font-size: 10.5px;
+		        font-size: 11px;
 		        line-height: 1.2;
 		        max-width: 100%;
 		        overflow: hidden;
 		        text-overflow: ellipsis;
 		        white-space: nowrap;
+		        margin-top: 2px;
 		    }
 		    .file-name:empty {
 		        display: none;
@@ -466,7 +469,7 @@
 		        width: 11px;
 		        height: 11px;
 		        border: 1px solid #999;
-		        border-radius: 2px;
+		        border-radius: 3px;
 		        margin-right: 6px;
 		        flex-shrink: 0;
 		        cursor: pointer;
@@ -629,22 +632,23 @@
 		        width: 100%;
 		        display: block;
 		    }
-		    .search-status-wrapper {
-		        position: sticky;
-		        top: 0;
-		        left: 0;
-		        width: 100vw;
-		        max-width: 100vw;
-		        z-index: 101;
-		        background-color: var(--bg-sticky);
-		        padding: 18px 0 8px 0;
-		        height: 60px;
-		        display: flex;
-		        flex-wrap: wrap;
-		        justify-content: flex-start;
-		        margin-bottom: 0;
-		        box-sizing: border-box;
-		    }
+			.search-status-wrapper {
+			    position: sticky;
+			    top: 0;
+			    left: 0;
+			    width: 100vw;
+			    max-width: 100vw;
+			    z-index: 101;
+			    background-color: var(--bg-sticky);
+			    padding: 12px 0 8px 0;
+			    height: 60px;
+			    display: flex;
+			    flex-wrap: nowrap;
+			    align-items: center;
+			    justify-content: flex-start;
+			    margin-bottom: 0;
+			    box-sizing: border-box;
+			}
 		    .search-status-inner {
 		        display: flex;
 		        align-items: center;
@@ -834,7 +838,7 @@
 		        font-weight: bold !important;
 		        color: #777 !important;
 		        background: #e5e5e5 !important;
-		        border-radius: 3px !important;
+		        border-radius: 6px !important;
 		        padding: 1px 4px !important;
 		        line-height: 1 !important;
 		        user-select: none !important;
@@ -4471,46 +4475,84 @@
 
 				    const pageCss = document.querySelector("head style")?.textContent || "";
 				    const exportCss = `
-				            body.export-page { opacity: 1; padding-bottom: 40px; }
-				            .export-page .app-header { margin-bottom: 0; }
-				            .export-subtitle { align-items: center; display: inline-flex; flex-wrap: wrap; gap: 6px; }
-				            .export-subtitle .vs { color: var(--text-subtle); }
-				            .export-subtitle .file-tag { font-weight: 600; }
-				            .export-meta { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-				            #export-visible-count { color: var(--text-color); font-weight: 650; }
-				            #export-total-count { color: var(--text-color); font-weight: 550; }
-				            .export-text .text-header { top: 0; }
-
-				            .dropdown-search-wrapper {
-				                position: sticky;
-				                top: 0;
-				                z-index: 10;
-				                background: #fff;
-				                display: flex;
-				                align-items: center;
-				                margin: 0;
-				                padding: 4px;
-				                width: 100%;
-				                box-sizing: border-box;
-				            }
-				            .dropdown-search-input {
-				                width: 100%;
-				                padding: 3px 18px 3px 5px;
-				                font-size: 11px;
-				                border: 1px solid var(--border-color);
-				                border-radius: 3px;
-				                box-sizing: border-box;
-				                outline: none;
-				            }
-				            .dropdown-search-clear {
-				                position: absolute;
-				                right: 20px;
-				                cursor: pointer;
-				                font-size: 12px;
-				                color: #999;
-				                display: none;
-				                user-select: none;
-				            }
+						body.export-page { opacity: 1; padding-bottom: 40px; }
+						.export-page .app-header { margin-bottom: 0; }
+						.export-subtitle { align-items: center; display: inline-flex; flex-wrap: wrap; gap: 6px; }
+						.export-subtitle .vs { color: var(--text-subtle); }
+						.export-subtitle .file-tag { font-weight: 600; }
+						.export-meta { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+						#export-visible-count { color: var(--text-color); font-weight: 650; }
+						#export-total-count { color: var(--text-color); font-weight: 550; }
+						.export-text .text-header { top: 0; }
+						.export-page .search-status-wrapper {
+						    top: 0;
+						    height: 60px;
+						    padding: 12px 0 8px 0;
+						    flex-wrap: nowrap;
+						    align-items: center;
+						}
+						.export-page .custom-table thead {
+						    top: 60px;
+						    box-shadow: 0 -1px 0 var(--bg-sticky);
+						}
+						.toolbar-buttons {
+						    display: inline-flex;
+						    align-items: center;
+						    gap: 10px;
+						}
+						#export-reset-col-order-btn {
+						    background: none;
+						    border: none;
+						    color: #999;
+						    cursor: pointer;
+						    font-size: 14px;
+						    font-weight: normal;
+						    padding: 0;
+						}
+						#export-expand-all-cols-btn {
+						    background: #e5e5e5;
+						    border: 1px solid #ccc;
+						    border-radius: 6px;
+						    color: #777;
+						    cursor: pointer;
+						    font-size: 11px;
+						    font-weight: bold;
+						    padding: 2px 6px;
+						    line-height: 1;
+						    user-select: none;
+						    transition: all 0.15s ease-in-out;
+						    display: inline-block;
+						}
+						.dropdown-search-wrapper {
+						    position: sticky;
+						    top: 0;
+						    z-index: 10;
+						    background: #fff;
+						    display: flex;
+						    align-items: center;
+						    margin: 0;
+						    padding: 4px;
+						    width: 100%;
+						    box-sizing: border-box;
+						}
+						.dropdown-search-input {
+						    width: 100%;
+						    padding: 3px 18px 3px 5px;
+						    font-size: 11px;
+						    border: 1px solid var(--border-color);
+						    border-radius: 6px;
+						    box-sizing: border-box;
+						    outline: none;
+						}
+						.dropdown-search-clear {
+						    position: absolute;
+						    right: 20px;
+						    cursor: pointer;
+						    font-size: 12px;
+						    color: #999;
+						    display: none;
+						    user-select: none;
+						}
 				    `;
 
 				    const appHeader = "";
@@ -6258,7 +6300,6 @@
             });
 
         </script>
-
 
        
 <script>
