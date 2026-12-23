@@ -68,10 +68,10 @@ If you prefer to use a Content Delivery Network (CDN), you can simply replace th
 
 ```html
 <!-- Alternative: Load libraries via jsDelivr CDN -->
-<script src="https://cdn.jsdelivr.net/npm/read-excel-file@9.x/bundle/read-excel-file.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.3/umd/index.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/txml@6.0.0/dist/txml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/read-excel-file@9.3.31/bundle/read-excel-file.min.js" integrity="sha384-QCgqzUdV13e/AHPgy9jQgAo3021rkuKHQPCwMp6vckvHpJCl6w5b9McYv/hWyYCH" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.2/papaparse.min.js" integrity="sha384-/HGnRi2Ej2h2bnS4VpWRnrB7uyzCvpJC32TbogOmorvnZYHNXz3bd73C42Msq7a2" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.4/umd/index.min.js" integrity="sha384-tVg3HUkaDSHS6pOosESEd39SxG+6IPt7NnuMcE/FxDuVYHAwMpTx/gaJ8n2t1/EO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/txml@6.0.4/dist/txml.min.js" integrity="sha384-raZG4O2hDiAthyE0zTAGwxngnVaIce2mriombBAYMhoMTs06q52a4ssKG0Ps29x/" crossorigin="anonymous"></script>
 ```
 
 ---
