@@ -10,6 +10,8 @@
 
 *Note: The respective language is pre-configured in each file at `class App static Config`. You can easily add and contribute new languages in the code inside `class App static Translations`.*
 
+*Download the file and open it in any modern browser to start.*
+
 ---
 
 ![exceldiff](https://raw.githubusercontent.com/ahrenstk/exceldiff/main/exceldiff.jpg)
@@ -20,10 +22,10 @@
 
 Because `exceldiff` is a single, self-contained HTML/CSS/JavaScript file, it runs directly in your browser without any setup:
 
-* **Run Anywhere, 100% Offline:** Launch the app instantly on any device—no installation, internet connection, or backend server required.
-* **No Third-Party CDNs:** All required JavaScript libraries (`read-excel-file`, `PapaParse`, `fflate`, `tXml`) are bundled directly within the HTML source code.
-* **No Server Uploads:** Your sensitive spreadsheet data never leaves your computer; all calculations and comparisons happen purely in your browser's local memory.
-* **No Cookies or Tracking:** Zero cookies, no tracking scripts, and no web analytics.
+- **Run Anywhere, 100% Offline:** Launch the app instantly on any device—no installation, internet connection, or backend server required.
+- **No Third-Party CDNs:** All required JavaScript libraries (`read-excel-file`, `PapaParse`, `fflate`, `tXml`) are bundled directly within the HTML source code.
+- **No Server Uploads:** Your sensitive spreadsheet data never leaves your computer; all calculations and comparisons happen purely in your browser's local memory.
+- **No Cookies or Tracking:** Zero cookies, no tracking scripts, and no web analytics.
 
 ---
 
@@ -32,7 +34,7 @@ Because `exceldiff` is a single, self-contained HTML/CSS/JavaScript file, it run
 - **Multi-Format Support:** Compare `.xlsx` (Excel), `.ods` (OpenDocument), `.csv`, and `.txt` files.
 - **Flexible Encoding & Delimiters:** Swap between UTF-8 and ANSI encoding, and handle custom column delimiters.
 - **Flexible Delimiter Settings:** Delimiters are customizable in the code, or you can easily disable/replace them directly during runtime.
-- **Robust Data Validation:** Automatically checks for structural issues such as mismatched columns, duplicate headers, empty keys, ...
+- **Robust Data Validation:** Automatically checks for structural issues such as mismatched columns, duplicate headers, or empty keys.
 - **Smart Key Detection:** Automatically detects the best possible primary key (including composite keys) upon loading your files.
 - **Duplicate Clean-up:** Consolidate duplicates in your first file using adjustable delimiter symbols.
 - **Date Standardization:** Optionally auto-detect and unify various date formats (e.g., `DD.MM.YYYY` or `MM/DD/YYYY` into `YYYY-MM-DD`).
