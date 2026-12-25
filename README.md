@@ -55,10 +55,10 @@ Because `exceldiff` is a single, self-contained HTML/CSS/JavaScript file, it req
 
 This project uses the following open-source libraries (each under an MIT License), which are integrated directly at the end of the source code:
 
-1. **[read-excel-file](https://gitlab.com/catamphetamine/read-excel-file)** (v9.x) – For reading Excel spreadsheets.
-2. **[PapaParse](https://github.com/mholt/PapaParse)** (v5.4.1) – For fast parsing of CSV and text files.
-3. **[fflate](https://github.com/101arrowz/fflate)** (v0.8.3) – For decompressing `.ods` archives.
-4. **[tXml](https://github.com/TobiasNickel/tXml)** (v6.0.0) – For parsing XML contents within ODS files.
+1. **[read-excel-file](https://gitlab.com/catamphetamine/read-excel-file)** (v9.3.31) – For reading Excel spreadsheets.
+2. **[PapaParse](https://github.com/mholt/PapaParse)** (v5.7.2) – For fast parsing of CSV and text files.
+3. **[fflate](https://github.com/101arrowz/fflate)** (v0.8.4) – For decompressing `.ods` archives.
+4. **[tXml](https://github.com/TobiasNickel/tXml)** (v6.0.4) – For parsing XML contents within ODS files.
 
 
 
