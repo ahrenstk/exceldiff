@@ -32,7 +32,7 @@ Because `exceldiff` is a single, self-contained HTML/CSS/JavaScript file, it run
 ## ✨ Features
 
 - **Multi-Format Support:** Compare `.xlsx` (Excel), `.ods` (OpenDocument), `.csv`, and `.txt` files.
-- **Zero-Setup Auto-Encoding:** Automatically detects the correct encoding (e.g., UTF-8, UTF-8 with BOM, or legacy formats like Windows-1252, ...) based on file bytes and browser language.
+- **Auto-Encoding:** Automatically detects the correct encoding (e.g., UTF-8, UTF-8 with BOM, or legacy formats like Windows-1252) based on file bytes and browser language.
 - **Flexible Delimiter Settings:** Delimiters are customizable in the code, or you can easily disable/replace them directly during runtime.
 - **Robust Data Validation:** Automatically checks for structural issues such as mismatched columns, duplicate headers, or empty keys.
 - **Smart Key Detection:** Automatically detects the best possible primary key (including composite keys) upon loading your files.
