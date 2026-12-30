@@ -2,7 +2,7 @@
 <html lang="en">
 <!--===========================================================================
     exceldiff
-       - File:    exceldiff.html v2026-12-23
+       - File:    exceldiff.html v2026-12-30
        - License: MIT License (c) 2026 Heinrich Ahrens
        - URL:     https://github.com/ahrenstk/exceldiff
     ===========================================================================
@@ -37,7 +37,7 @@
 
     ===========================================================================
     MIT License
-	
+    
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
     in the Software without restriction, including without limitation the rights
@@ -918,7 +918,7 @@
 								<label for="encoding-toggle" class="switch-label">
 									<span class="switch-text switch-text-left">UTF-8</span>
 									<span class="switch-button"></span>
-									<span class="switch-text switch-text-right">ANSI</span>
+									<span class="switch-text switch-text-right">Win-1252</span>
 								</label>
 							</div>
 						</div>
@@ -1099,14 +1099,14 @@
 
                         tip_clear_search: "Clear search",
                         tip_collapse_column: "Collapse column",
-                        tip_encoding: "Text encoding for CSV/TXT files (ANSI = Windows-1252)",
+                        tip_encoding: "Text encoding for CSV/TXT files",
                         tip_expand_columns: "Expand all columns",
                         tip_filter_search: "Filter…",
                         tip_move_left: "Move column left",
                         tip_move_right: "Move column right",
                         tip_reset_columns: "Reset column order",
                         tip_scroll_top: "Back to top",
-                        tip_sort: "Sort (click again to reverse, a third time to reset)",
+                        tip_sort: "Sort",
                     },
                     de: {
                         action_compare_files: "Dateien vergleichen",
@@ -1181,14 +1181,14 @@
 
                         tip_clear_search: "Suche löschen",
                         tip_collapse_column: "Spalte einklappen",
-                        tip_encoding: "Zeichenkodierung für CSV/TXT-Dateien (ANSI = Windows-1252)",
+                        tip_encoding: "Zeichenkodierung für CSV-/TXT-Dateien",
                         tip_expand_columns: "Alle Spalten ausklappen",
                         tip_filter_search: "Filtern…",
                         tip_move_left: "Spalte nach links",
                         tip_move_right: "Spalte nach rechts",
                         tip_reset_columns: "Spaltenreihenfolge zurücksetzen",
                         tip_scroll_top: "Nach oben",
-                        tip_sort: "Sortieren (erneut klicken: absteigend, ein drittes Mal: zurücksetzen)",
+                        tip_sort: "Sortieren",
                     },
  
                 });
@@ -4717,7 +4717,15 @@
 				        }
 				    });
 				
-				    const interactiveScript = this.#getExportInteractiveScript(rows.length);
+const interactiveScript = this.#getExportInteractiveScript(
+    rows.length,
+    esc(t.tip_collapse_column),
+    esc(t.tip_move_left),
+    esc(t.tip_move_right)
+);
+
+
+
 				
 				    const unit = rows.length === 1 ? t["meta_row_singular"] : t["meta_row_plural"];
 				    const chip = (id, filter, cls) =>
@@ -4761,7 +4769,7 @@
 				}
 
 
-                #getExportInteractiveScript(rowsLength) {
+                #getExportInteractiveScript(rowsLength, tipCollapse, tipMoveLeft, tipMoveRight) {
                     return `
                         function exporthandleRowHighlighting(row) {
                             row.classList.toggle("highlighted-row");
@@ -4773,11 +4781,12 @@
 						    const isCollapsed = th.classList.toggle('column-collapsed');
 						    const toggleBtn = th.querySelector('.col-toggle-btn');
 						    
-						    if (toggleBtn) {
-						        toggleBtn.innerHTML = isCollapsed ? '+' : '−';
-						        const columnName = th.querySelector('.sort-trigger')?.textContent?.trim() || '';
-						        toggleBtn.title = isCollapsed ? columnName : '';
-						    }
+							if (toggleBtn) {
+							    toggleBtn.innerHTML = isCollapsed ? '+' : '−';
+							    const columnName = th.querySelector('.sort-trigger')?.textContent?.trim() || '';
+							    toggleBtn.title = isCollapsed ? columnName : '${tipCollapse}';
+							}
+
 						    if (!table) return;
 						
 						    const filterRow = table.querySelector("thead tr.table-filter-row");
@@ -4969,16 +4978,16 @@
 						    return selectedValues.has(cellText || "empty");
 						}
 
-                        function exportExpandAllColumns(table) {
-                            const collapsedHeaders = table.querySelectorAll('th.column-collapsed');
-                            collapsedHeaders.forEach(th => {
-                                th.classList.remove('column-collapsed');
-                                const toggleBtn = th.querySelector('.col-toggle-btn');
-                                if (toggleBtn) {
-                                    toggleBtn.innerHTML = '−';
-                                    toggleBtn.title = '';
-                                }
-                            });
+						function exportExpandAllColumns(table) {
+						    const collapsedHeaders = table.querySelectorAll('th.column-collapsed');
+						    collapsedHeaders.forEach(th => {
+						        th.classList.remove('column-collapsed');
+    						    const toggleBtn = th.querySelector('.col-toggle-btn');
+    						    if (toggleBtn) {
+						            toggleBtn.innerHTML = '−';
+						            toggleBtn.title = '${tipCollapse}';
+    						    }
+    						});
 
                             table.querySelectorAll('.table-filter-cell.column-collapsed').forEach(td => {
                                 td.classList.remove('column-collapsed');
@@ -5206,16 +5215,22 @@
                             exportUpdateResetButtonVisibility(table);
                         }
 
-                        function exportUpdateMoveButtonsState(table) {
-                            const headers = table.querySelector('thead tr:first-child').children;
-                            const numCols = headers.length;
-                            Array.from(headers).forEach((th, index) => {
-                                const leftBtn = th.querySelector('.move-col-left');
-                                const rightBtn = th.querySelector('.move-col-right');
-                                if (leftBtn) leftBtn.classList.toggle('disabled', index === 0);
-                                if (rightBtn) rightBtn.classList.toggle('disabled', index === numCols - 1);
-                            });
-                        }
+						function exportUpdateMoveButtonsState(table) {
+						    const headers = table.querySelector('thead tr:first-child').children;
+						    const numCols = headers.length;
+						    Array.from(headers).forEach((th, index) => {
+						        const leftBtn = th.querySelector('.move-col-left');
+						        const rightBtn = th.querySelector('.move-col-right');
+						if (leftBtn) {
+						    leftBtn.classList.toggle('disabled', index === 0);
+						    leftBtn.title = '${tipMoveLeft}';
+						}
+						if (rightBtn) {
+						    rightBtn.classList.toggle('disabled', index === numCols - 1);
+						    rightBtn.title = '${tipMoveRight}';
+						}
+						    });
+						}
 
                         function exportResetColumnOrder(table) {
                             table.querySelectorAll('tr').forEach(row => {
