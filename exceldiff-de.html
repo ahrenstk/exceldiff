@@ -708,67 +708,6 @@
 		        filter: none;
 		        outline: 1.5px solid #999;
 		    }
-		    .switch-container {
-		        display: inline-block;
-		        flex: 0 0 auto;
-		        position: relative;
-		        user-select: none;
-		    }
-		    .switch-label {
-		        align-items: center;
-		        background-color: var(--bg-secondary);
-		        border: 1px solid var(--border-color);
-		        border-radius: 20px;
-		        cursor: pointer;
-		        display: flex;
-		        height: 24px;
-		        justify-content: space-between;
-		        padding: 0;
-		        position: relative;
-		        transition: all 0.2s ease-in-out;
-		        width: 110px;
-		    }
-		    .switch-button {
-		        background-color: var(--color-first-action);
-		        border-radius: 18px;
-		        height: 20px;
-		        left: 2px;
-		        position: absolute;
-		        top: 1px;
-		        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-		        width: 51px;
-		        z-index: 1;
-		        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-		    }
-		    .switch-text {
-		        color: var(--text-muted);
-		        font-size: 10px;
-		        font-weight: 600;
-		        text-align: center;
-		        transition: color 0.2s;
-		        width: 50%;
-		        z-index: 2;
-		    }
-		    .switch-checkbox {
-		        display: none;
-		    }
-		    .switch-checkbox:checked + .switch-label .switch-button {
-		        transform: translateX(53px);
-		    }
-		    .switch-checkbox:not(:checked) + .switch-label .switch-text-left,
-		    .switch-checkbox:checked + .switch-label .switch-text-right {
-		        color: #fff;
-		    }
-		    .switch-checkbox:disabled + .switch-label {
-		        background-color: #e0e0e0;
-		        border-color: var(--border-color);
-		        cursor: not-allowed;
-		        opacity: 0.6;
-		    }
-		    .switch-checkbox:disabled + .switch-label .switch-button {
-		        background-color: #999;
-		    }
-
 		    .table-filter-scroll-container {
 		        width: 100%;
 		        height: 110px;
@@ -1462,11 +1401,12 @@
                     if (!file1 || !file2) return;
 
                     try {
-                        const encoding = this.#getCurrentEncoding();
-                        if (!this.state.file1Data)
-                            this.state.file1Data = await this.dataManager.parseFile(file1, encoding, 1);
-                        if (!this.state.file2Data)
-                            this.state.file2Data = await this.dataManager.parseFile(file2, encoding, 2);
+                        if (!this.state.file1Data) {
+                            this.state.file1Data = await this.dataManager.parseFile(file1);
+                        }
+                        if (!this.state.file2Data) {
+                            this.state.file2Data = await this.dataManager.parseFile(file2, 2);
+                        }
 
                         this.#syncSelectionState();
                         this.#syncOptionsState();
@@ -1757,13 +1697,6 @@
                     });
                 }
 
-
-                #getCurrentEncoding() {
-                    const isAnsi = this.view.els.encodingToggle?.checked;
-                    return isAnsi ? "ANSI" : "UTF-8";
-                }
-
-
                 #handleAction(action) {
                     const viewChangingActions = ["compare", "merge-duplicates", "action_reset", "show-file1", "show-file2"];
                     if (viewChangingActions.includes(action)) {
@@ -1884,7 +1817,6 @@
 
                     const file = this.view.els[fileInputId].files[0];
                     this.view.updateFileName(fileInputId, file ? file.name : null);
-                    this.#updateEncodingState();
 
                     if (!file) {
                         this.state[`${fileInputId}Data`] = null;
@@ -1913,7 +1845,7 @@
                     }
 
                     try {
-                        const data = await this.dataManager.parseFile(file, this.#getCurrentEncoding(), fileInputId === "file2" ? 2 : 1);
+                        const data = await this.dataManager.parseFile(file, fileInputId === "file2" ? 2 : 1);
                         const headers = data && data.length > 0 ? data[0] : [];
                         this.state[`${fileInputId}Data`] = data;
                         this.state[`${fileInputId}Headers`] = headers;
@@ -2202,10 +2134,9 @@
 					if (!file1) return;
 					
 					try {
-
-					    if (!this.state.file1Data) {
-					        this.state.file1Data = await this.dataManager.parseFile(file1, this.#getCurrentEncoding(), 1);
-					    }
+                        if (!this.state.file1Data) {
+                            this.state.file1Data = await this.dataManager.parseFile(file1);
+                        }
 					
 					    this.#syncSelectionState();
 					    const keyColumns = Array.from(this.state.selectedKeys);
@@ -2360,13 +2291,9 @@
                     if (!file) return;
 
                     try {
-						if (!this.state[`${fileKey}Data`]) {
-						    this.state[`${fileKey}Data`] = await this.dataManager.parseFile(
-						        file,
-						        this.#getCurrentEncoding(),
-						        fileKey === "file2" ? 2 : 1
-						    );
-						}
+                        if (!this.state[`${fileKey}Data`]) {
+                            this.state[`${fileKey}Data`] = await this.dataManager.parseFile(file, fileKey === "file2" ? 2 : 1);
+                        }
                         let data = this.state[`${fileKey}Data`];
                         if (!data || data.length === 0) return;
 
@@ -2522,15 +2449,6 @@
                     this.#toggleFilterActivation();
                 }
 
-
-				#updateEncodingState() {
-				    const file1 = this.view.els.file1.files[0];
-				    const file2 = this.view.els.file2.files[0];
-                    const isExcel1 = file1 && file1.name.includes(".") && ["xlsx", "xls"].includes(file1.name.split(".").pop().toLowerCase());
-                    const isExcel2 = file2 && file2.name.includes(".") && ["xlsx", "xls"].includes(file2.name.split(".").pop().toLowerCase());
-
-				}
-				
 
                 #updateScrollTriggerPoint() {
                     const searchWrapper = this.view.els.searchStatusWrapper;
@@ -2837,7 +2755,6 @@
 				}
 				
 
-
                 #normalizeRows(rows) {
                     if (!rows?.length) return [];
 
@@ -2928,7 +2845,7 @@
 				}
 
 
-				async parseFile(file, encoding = "UTF-8", fileIndex = 1) {
+				async parseFile(file, fileIndex = 1, encoding = "UTF-8") {
 				    const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
 				    let parsedData;
 				
