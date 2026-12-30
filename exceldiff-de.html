@@ -2,7 +2,7 @@
 <html lang="en">
 <!--===========================================================================
     exceldiff
-       - File:    exceldiff.html v2026-12-30
+       - File:    exceldiff.html v2026-12-30 673 ok
        - License: MIT License (c) 2026 Heinrich Ahrens
        - URL:     https://github.com/ahrenstk/exceldiff
     ===========================================================================
@@ -534,7 +534,6 @@
 				flex-direction: column;
 				gap: 1px;
 			}
-			
 			.main-container h1 {
 				color: var(--text-color);
 				font-size: 19px;
@@ -543,13 +542,11 @@
 				margin: 0;
 				line-height: 1.2;
 			}
-			
 			.meta-title-sub {
 				color: var(--text-muted);
 				font-size: 13px;
 				font-weight: 400;
 			}
-			
 			.meta_disclaimer,
 			.disclaimer {
 				color: var(--text-muted);
@@ -821,11 +818,9 @@
             }
 		</style>
 
-
     </head>
     <body>
         
-
 		<div class="page-wrapper">
 			<div class="top-container">
 				<div class="main-container">
@@ -944,6 +939,7 @@
         <script>
 
             class App {
+                
                 static Config = Object.freeze({
                     LANG: "de",
                     COLUMN_DELIMITER: ";",
@@ -953,7 +949,6 @@
                     MISMATCHED_ROWS_THRESHOLD: 0.2,
                     ANSI_ENCODING_MAP: "windows-1252",
                 });
-
 
                 static Translations = Object.freeze({
                     en: {
@@ -975,7 +970,6 @@
                         error_no_csv_to_save: "There are no CSV lines to save.",
                         error_ods_content_missing: "(ODS) content.xml is missing",
                         error_ods_parser_missing: "(ODS) Parser is missing",
-
 
                         file1_column_header: "File 1:",
                         file1_label: "File 1",
@@ -1127,7 +1121,6 @@
                 constructor() {
                     this.config = App.Config;
                     this.tr = App.Translations;
-                    
                     this.isLockedAtBottom = false;
                     this.isScrollingUp = false;
 
@@ -1163,82 +1156,8 @@
                         comparisonStats: null,
                         initialTotalRows: null,
                     };
-
                     this.tableManager = new TableManager(this.config, this.tr);
                     this.#initializeApp();
-                }
-
-
-                #findBestCompositeKey(headers1, headers2, data1, data2) {
-                    if (!data1 || data1.length < 2 || !data2 || data2.length < 2) return [];
-
-                    const headers2Set = new Set(headers2.map(h => String(h || "").trim()));
-                    const commonCols = [];
-                    
-                    headers1.forEach((h, idx) => {
-                        const cleanName = String(h || "").trim();
-                        if (headers2Set.has(cleanName)) {
-                            commonCols.push({ index: idx, name: cleanName });
-                        }
-                    });
-
-                    if (commonCols.length === 0) return [];
-
-                    const numRows1 = data1.length - 1;
-                    const numRows2 = data2.length - 1;
-					const isCombinationUnique = (colIndices) => {
-					    const delimRegex = new RegExp(Utility.escapeRegExp(this.config.VALUE_DELIMITER), "g");
-					
-					    const set1 = new Set();
-					    for (let r = 1; r < data1.length; r++) {
-					        const key = colIndices.map(idx => String(data1[r][idx] ?? "").trim()).join(this.config.VALUE_DELIMITER);
-					        if (key.replace(delimRegex, "") === "") continue;
-					        set1.add(key);
-					    }
-					
-					    if (set1.size !== numRows1) return false;
-					
-					    const colIndicesIn2 = colIndices.map(idx1 => {
-					        const name = String(headers1[idx1] || "").trim();
-					        return headers2.findIndex(h => String(h || "").trim() === name);
-					    });
-					
-					    const set2 = new Set();
-					    for (let r = 1; r < data2.length; r++) {
-					        const key = colIndicesIn2.map(idx => String(data2[r][idx] ?? "").trim()).join(this.config.VALUE_DELIMITER);
-					        if (key.replace(delimRegex, "") === "") continue;
-					        set2.add(key);
-					    }
-					
-					    return set2.size === numRows2;
-					};
-					
-                    const findComboOfSize = (startIdx, currentCombo, k) => {
-                        if (currentCombo.length === k) {
-                            if (isCombinationUnique(currentCombo)) {
-                                return currentCombo;
-                            }
-                            return null;
-                        }
-
-                        for (let i = startIdx; i < commonCols.length; i++) {
-                            currentCombo.push(commonCols[i].index);
-                            const result = findComboOfSize(i + 1, currentCombo, k);
-                            if (result) return result;
-                            currentCombo.pop();
-                        }
-                        return null;
-                    };
-
-                    const maxSearchSize = Math.min(commonCols.length, this.config.MAX_KEY_SEARCH_SIZE ?? 4);
-                    for (let size = 1; size <= maxSearchSize; size++) {
-                        const foundCombo = findComboOfSize(0, [], size);
-                        if (foundCombo) {
-                            return foundCombo;
-                        }
-                    }
-
-                    return [];
                 }
 
 
@@ -1347,15 +1266,12 @@
                         }
                     });
 
-
                     window.addEventListener("dragover", (e) => e.preventDefault(), false);
-
                     window.addEventListener("dragenter", (e) => {
                         e.preventDefault();
                         this.view.els.dropZone1?.classList.add("drag-over");
                         this.view.els.dropZone2?.classList.add("drag-over");
                     }, false);
-
                     window.addEventListener("dragleave", (e) => {
                         e.preventDefault();
                         if (e.relatedTarget === null) {
@@ -1382,9 +1298,94 @@
 				    } else {
 				        this.#filterTableOutput(activeDropdown);
 				    }
-				    
 				    this.#updateScrollTriggerPoint();
 				}
+
+
+                #displayDifferences(differences, headers, formData, stats) {
+                    const changeTypes = [
+                        Comparer.CellStatus.DIFFERENCE,
+                        Comparer.CellStatus.DELETED,
+                        Comparer.CellStatus.ADDED,
+                    ];
+
+                    let finalDifferences = differences;
+
+                    if (formData.onlyDifferences) {
+                        finalDifferences = finalDifferences.filter((row) =>
+                            row.some((cell) => cell && changeTypes.includes(cell.type))
+                        );
+                    }
+
+                    if (stats) {
+                        let fMatching = 0,
+                            fOnly1 = 0,
+                            fOnly2 = 0;
+
+                        finalDifferences.forEach((row) => {
+                            const hasAdded = row.some((c) => c?.type === Comparer.CellStatus.ADDED);
+                            const hasDeleted = row.some((c) => c?.type === Comparer.CellStatus.DELETED);
+
+                            if (hasDeleted && !hasAdded) fOnly1++;
+                            else if (hasAdded && !hasDeleted) fOnly2++;
+                            else fMatching++;
+                        });
+
+                        this.state.comparisonStats = { matching: fMatching, onlyFile1: fOnly1, onlyFile2: fOnly2 };
+                        this.state.rowTypeFilters = {
+                            matching: fMatching > 0,
+                            onlyFile1: fOnly1 > 0,
+                            onlyFile2: fOnly2 > 0,
+                        };
+                    }
+
+                    let filteredHeaders = headers;
+                    if (formData.hideIdenticalColumns) {
+                        const keyColNames = new Set(
+                            formData.keyColumns.map((idx) => (this.state.file1Headers[idx] || "").trim())
+                        );
+
+                        finalDifferences.forEach((row) => {
+                            row.forEach((cell) => {
+                                if (cell && changeTypes.includes(cell.type)) {
+                                    keyColNames.add(Utility.removeHTMLTags(cell.columnName || "").trim());
+                                }
+                            });
+                        });
+
+                        const headerIndices = headers
+                            .map((h, i) => (keyColNames.has(Utility.removeHTMLTags(h.name).trim()) ? i : -1))
+                            .filter((i) => i !== -1);
+
+                        filteredHeaders = headerIndices.map((i) => headers[i]);
+                        finalDifferences = finalDifferences.map((row) => headerIndices.map((i) => row[i]));
+                    }
+
+                    const finalRowCount = finalDifferences.length;
+
+                    if (formData.asTable) {
+                        this.tableManager.renderTable(filteredHeaders, finalDifferences, {
+                            activateFilter: formData.activateFilter,
+                        });
+                    } else {
+                        this.tableManager.renderText(filteredHeaders, finalDifferences, {
+                            includeEmptyLines: formData.includeEmptyLines,
+                            columnDelimiter: this.config.COLUMN_DELIMITER,
+                            valueDelimiter: this.config.VALUE_DELIMITER,
+                        });
+                    }
+
+                    this.#updateUIStatus(
+                        finalRowCount,
+                        this.state.initialTotalRows ?? differences.length,
+                        this.state.comparisonStats
+                    );
+
+                    if (this.tableManager.getSearchTerm()) {
+                        this.#applyAllFilters();
+                    }
+                    this.#updateScrollTriggerPoint();
+                }
 
 
                 async #executeComparison() {
@@ -1530,92 +1531,6 @@
                 }
 
 
-                #displayDifferences(differences, headers, formData, stats) {
-                    const changeTypes = [
-                        Comparer.CellStatus.DIFFERENCE,
-                        Comparer.CellStatus.DELETED,
-                        Comparer.CellStatus.ADDED,
-                    ];
-
-                    let finalDifferences = differences;
-
-                    if (formData.onlyDifferences) {
-                        finalDifferences = finalDifferences.filter((row) =>
-                            row.some((cell) => cell && changeTypes.includes(cell.type))
-                        );
-                    }
-
-                    if (stats) {
-                        let fMatching = 0,
-                            fOnly1 = 0,
-                            fOnly2 = 0;
-
-                        finalDifferences.forEach((row) => {
-                            const hasAdded = row.some((c) => c?.type === Comparer.CellStatus.ADDED);
-                            const hasDeleted = row.some((c) => c?.type === Comparer.CellStatus.DELETED);
-
-                            if (hasDeleted && !hasAdded) fOnly1++;
-                            else if (hasAdded && !hasDeleted) fOnly2++;
-                            else fMatching++;
-                        });
-
-                        this.state.comparisonStats = { matching: fMatching, onlyFile1: fOnly1, onlyFile2: fOnly2 };
-                        this.state.rowTypeFilters = {
-                            matching: fMatching > 0,
-                            onlyFile1: fOnly1 > 0,
-                            onlyFile2: fOnly2 > 0,
-                        };
-                    }
-
-                    let filteredHeaders = headers;
-                    if (formData.hideIdenticalColumns) {
-                        const keyColNames = new Set(
-                            formData.keyColumns.map((idx) => (this.state.file1Headers[idx] || "").trim())
-                        );
-
-                        finalDifferences.forEach((row) => {
-                            row.forEach((cell) => {
-                                if (cell && changeTypes.includes(cell.type)) {
-                                    keyColNames.add(Utility.removeHTMLTags(cell.columnName || "").trim());
-                                }
-                            });
-                        });
-
-                        const headerIndices = headers
-                            .map((h, i) => (keyColNames.has(Utility.removeHTMLTags(h.name).trim()) ? i : -1))
-                            .filter((i) => i !== -1);
-
-                        filteredHeaders = headerIndices.map((i) => headers[i]);
-                        finalDifferences = finalDifferences.map((row) => headerIndices.map((i) => row[i]));
-                    }
-
-                    const finalRowCount = finalDifferences.length;
-
-                    if (formData.asTable) {
-                        this.tableManager.renderTable(filteredHeaders, finalDifferences, {
-                            activateFilter: formData.activateFilter,
-                        });
-                    } else {
-                        this.tableManager.renderText(filteredHeaders, finalDifferences, {
-                            includeEmptyLines: formData.includeEmptyLines,
-                            columnDelimiter: this.config.COLUMN_DELIMITER,
-                            valueDelimiter: this.config.VALUE_DELIMITER,
-                        });
-                    }
-
-                    this.#updateUIStatus(
-                        finalRowCount,
-                        this.state.initialTotalRows ?? differences.length,
-                        this.state.comparisonStats
-                    );
-
-                    if (this.tableManager.getSearchTerm()) {
-                        this.#applyAllFilters();
-                    }
-                    this.#updateScrollTriggerPoint();
-                }
-
-
                 #filterState() {
                     return {
                         rtf: this.state.rowTypeFilters || { matching: true, onlyFile1: true, onlyFile2: true },
@@ -1696,6 +1611,80 @@
                         onlyFile2: visibleOnlyFile2,
                     });
                 }
+
+
+                #findBestCompositeKey(headers1, headers2, data1, data2) {
+                    if (!data1 || data1.length < 2 || !data2 || data2.length < 2) return [];
+
+                    const headers2Set = new Set(headers2.map(h => String(h || "").trim()));
+                    const commonCols = [];
+                    
+                    headers1.forEach((h, idx) => {
+                        const cleanName = String(h || "").trim();
+                        if (headers2Set.has(cleanName)) {
+                            commonCols.push({ index: idx, name: cleanName });
+                        }
+                    });
+
+                    if (commonCols.length === 0) return [];
+
+                    const numRows1 = data1.length - 1;
+                    const numRows2 = data2.length - 1;
+					const isCombinationUnique = (colIndices) => {
+					    const delimRegex = new RegExp(Utility.escapeRegExp(this.config.VALUE_DELIMITER), "g");
+					
+					    const set1 = new Set();
+					    for (let r = 1; r < data1.length; r++) {
+					        const key = colIndices.map(idx => String(data1[r][idx] ?? "").trim()).join(this.config.VALUE_DELIMITER);
+					        if (key.replace(delimRegex, "") === "") continue;
+					        set1.add(key);
+					    }
+					
+					    if (set1.size !== numRows1) return false;
+					
+					    const colIndicesIn2 = colIndices.map(idx1 => {
+					        const name = String(headers1[idx1] || "").trim();
+					        return headers2.findIndex(h => String(h || "").trim() === name);
+					    });
+					
+					    const set2 = new Set();
+					    for (let r = 1; r < data2.length; r++) {
+					        const key = colIndicesIn2.map(idx => String(data2[r][idx] ?? "").trim()).join(this.config.VALUE_DELIMITER);
+					        if (key.replace(delimRegex, "") === "") continue;
+					        set2.add(key);
+					    }
+					
+					    return set2.size === numRows2;
+					};
+					
+                    const findComboOfSize = (startIdx, currentCombo, k) => {
+                        if (currentCombo.length === k) {
+                            if (isCombinationUnique(currentCombo)) {
+                                return currentCombo;
+                            }
+                            return null;
+                        }
+
+                        for (let i = startIdx; i < commonCols.length; i++) {
+                            currentCombo.push(commonCols[i].index);
+                            const result = findComboOfSize(i + 1, currentCombo, k);
+                            if (result) return result;
+                            currentCombo.pop();
+                        }
+                        return null;
+                    };
+
+                    const maxSearchSize = Math.min(commonCols.length, this.config.MAX_KEY_SEARCH_SIZE ?? 4);
+                    for (let size = 1; size <= maxSearchSize; size++) {
+                        const foundCombo = findComboOfSize(0, [], size);
+                        if (foundCombo) {
+                            return foundCombo;
+                        }
+                    }
+
+                    return [];
+                }
+
 
                 #handleAction(action) {
                     const viewChangingActions = ["compare", "merge-duplicates", "action_reset", "show-file1", "show-file2"];
@@ -2066,55 +2055,6 @@
                 }
 
 
-                #onFirstFileSelected(headers) {
-				    this.state.file2Data = null;
-				    this.state.file2Headers = [];
-				    this.view.els.file2.value = "";
-				    this.view.updateFileName("file2", null);
-				
-				    this.view.displayCheckboxes(headers, this.view.els.checkboxes, "column", []);
-				    this.view.displayCheckboxes(headers, this.view.els.checkboxesFile1, "file1-col");
-				    this.view.els.checkboxesFile2.innerHTML = "";
-				
-				    this.view.els.hideIdenticalColumns.checked = false;
-				    this.view.els.hideIdenticalColumns.disabled = true;
-				    this.view.els.onlyDifferences.checked = false;
-				    this.view.els.onlyDifferences.disabled = true;
-				
-				    this.view.els.asTableContainer.classList.remove("hidden");
-				    this.view.els.checkboxes.classList.remove("hidden");
-				    this.view.els.file1CheckboxSection.classList.remove("hidden");
-				    this.view.els.keyColumnContainer.classList.remove("hidden");
-				    this.view.els.outputOptionsContainer.classList.remove("hidden");
-				    this.view.els.replaceDelimiterContainer.classList.remove("hidden");
-
-				    this.view.els.file2CheckboxSection.classList.add("hidden");
-				
-                }
-
-                #onSecondFileSelected(headers) {
-				    const autoDetectedKeys = this.#findBestCompositeKey(
-				        this.state.file1Headers,
-				        headers,
-				        this.state.file1Data,
-				        this.state.file2Data
-				    );
-				
-				    this.view.displayCheckboxes(headers, this.view.els.checkboxesFile2, "file2-col", [], this.state.file1Headers);
-				    this.view.displayCheckboxes(this.state.file1Headers, this.view.els.checkboxes, "column", autoDetectedKeys, headers);
-				    this.view.displayCheckboxes(this.state.file1Headers, this.view.els.checkboxesFile1, "file1-col", [], headers);
-				
-				    this.view.els.onlyDifferences.checked = true;
-				    this.view.els.onlyDifferences.disabled = false;
-				
-				    this.view.els.file1CheckboxSection.classList.remove("hidden");
-				    this.view.els.file2CheckboxSection.classList.remove("hidden");
-				    this.view.els.outputOptionsContainer.classList.remove("hidden");
-				
-				    this.#syncKeyCheckboxes();
-				    this.#toggleHideIdenticalColumns();
-                }
-
                 async #mergeDuplicates() {
 				    this.state.currentViewMode = "merge";
 
@@ -2219,7 +2159,57 @@
 					    }
 					    this.tableManager.clearStatus();
 					}
+                }
 
+
+                #onFirstFileSelected(headers) {
+				    this.state.file2Data = null;
+				    this.state.file2Headers = [];
+				    this.view.els.file2.value = "";
+				    this.view.updateFileName("file2", null);
+				
+				    this.view.displayCheckboxes(headers, this.view.els.checkboxes, "column", []);
+				    this.view.displayCheckboxes(headers, this.view.els.checkboxesFile1, "file1-col");
+				    this.view.els.checkboxesFile2.innerHTML = "";
+				
+				    this.view.els.hideIdenticalColumns.checked = false;
+				    this.view.els.hideIdenticalColumns.disabled = true;
+				    this.view.els.onlyDifferences.checked = false;
+				    this.view.els.onlyDifferences.disabled = true;
+				
+				    this.view.els.asTableContainer.classList.remove("hidden");
+				    this.view.els.checkboxes.classList.remove("hidden");
+				    this.view.els.file1CheckboxSection.classList.remove("hidden");
+				    this.view.els.keyColumnContainer.classList.remove("hidden");
+				    this.view.els.outputOptionsContainer.classList.remove("hidden");
+				    this.view.els.replaceDelimiterContainer.classList.remove("hidden");
+
+				    this.view.els.file2CheckboxSection.classList.add("hidden");
+				
+                }
+
+
+                #onSecondFileSelected(headers) {
+				    const autoDetectedKeys = this.#findBestCompositeKey(
+				        this.state.file1Headers,
+				        headers,
+				        this.state.file1Data,
+				        this.state.file2Data
+				    );
+				
+				    this.view.displayCheckboxes(headers, this.view.els.checkboxesFile2, "file2-col", [], this.state.file1Headers);
+				    this.view.displayCheckboxes(this.state.file1Headers, this.view.els.checkboxes, "column", autoDetectedKeys, headers);
+				    this.view.displayCheckboxes(this.state.file1Headers, this.view.els.checkboxesFile1, "file1-col", [], headers);
+				
+				    this.view.els.onlyDifferences.checked = true;
+				    this.view.els.onlyDifferences.disabled = false;
+				
+				    this.view.els.file1CheckboxSection.classList.remove("hidden");
+				    this.view.els.file2CheckboxSection.classList.remove("hidden");
+				    this.view.els.outputOptionsContainer.classList.remove("hidden");
+				
+				    this.#syncKeyCheckboxes();
+				    this.#toggleHideIdenticalColumns();
                 }
 
 
@@ -2257,14 +2247,12 @@
 				        zone.addEventListener(eventName, (e) => e.preventDefault(), false);
 				    });
 				
-
 				    ["dragenter", "dragover"].forEach((eventName) => {
 				        zone.addEventListener(eventName, () => {
 				            zone.classList.add("drag-over");
 				        }, false);
 				    });
 				
-
 				    ["dragleave", "drop"].forEach((eventName) => {
 				        zone.addEventListener(eventName, () => {
 				            zone.classList.remove("drag-over");
@@ -2482,7 +2470,6 @@
                             onlyFile2: true,
                         },
                     };
-
                     this.tableManager.renderStatus(statusData);
                 }
             }
@@ -2503,6 +2490,18 @@
                 }
 
 
+                static escapeHTML(str) {
+                    if (str == null) return "";
+                    const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
+                    return String(str).replace(/[&<>"']/g, (m) => map[m]);
+                }
+
+
+                static escapeRegExp(str) {
+                    return typeof str === "string" ? str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "";
+                }
+
+
                 static exportAsCSV(selectedText) {
                     this.#downloadFile(`\uFEFF${selectedText}`, "text/csv", "csv");
                 }
@@ -2510,13 +2509,6 @@
 
                 static exportAsHTML(htmlContent) {
                     this.#downloadFile(htmlContent, "text/html", "html");
-                }
-
-
-                static escapeHTML(str) {
-                    if (str == null) return "";
-                    const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
-                    return String(str).replace(/[&<>"']/g, (m) => map[m]);
                 }
 
 
@@ -2593,54 +2585,6 @@
                 }
 
 
-                static escapeRegExp(str) {
-                    return typeof str === "string" ? str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "";
-                }
-
-
-				static getTimestamp() {
-				    const now = new Date();
-				    const year = now.getFullYear();
-				    const month = String(now.getMonth() + 1).padStart(2, "0");
-				    const day = String(now.getDate()).padStart(2, "0");
-				    const hours = String(now.getHours()).padStart(2, "0");
-				    const minutes = String(now.getMinutes()).padStart(2, "0");
-				    return `${year}-${month}-${day}-${hours}${minutes}`;
-				}
-				
-
-                static removeEmptyColumns(data) {
-                    if (!data?.length) return [];
-
-                    const validIndices = data[0].reduce((acc, cell, i) => {
-                        if (cell && String(cell).trim()) acc.push(i);
-                        return acc;
-                    }, []);
-
-                    return data.map((row) => validIndices.map((i) => row[i]));
-                }
-
-
-                static replaceDelimiters(data, delimiters, shouldReplace = true) {
-                    const isEnabled =
-                        typeof shouldReplace === "object" ? shouldReplace?.replaceDelimiter : shouldReplace;
-                    if (!isEnabled || !delimiters?.length || !data?.length) return data;
-
-                    const pattern = delimiters.map(Utility.escapeRegExp).filter(Boolean).join("|");
-                    if (!pattern) return data;
-
-                    const regex = new RegExp(pattern, "g");
-                    return data.map((row) =>
-                        row.map((cell) => (typeof cell === "string" ? cell.replace(regex, " ") : cell))
-                    );
-                }
-
-
-                static removeHTMLTags(str) {
-                    return typeof str === "string" ? str.replace(/<[^>]*>/g, "") : "";
-                }
-                
-
 				static getOptimalColumnWidth(headerText, maxDataLength) {
 				    const dataWidth = Math.max(maxDataLength, 6) * 7 + 12;
 				    const cleanHeader = Utility.removeHTMLTags(headerText || "");
@@ -2677,13 +2621,54 @@
 				    const headerWidth = limit * 7 + 50;
 				    return Math.max(dataWidth, headerWidth, minWordWidth, 120);
 				}
+
+
+				static getTimestamp() {
+				    const now = new Date();
+				    const year = now.getFullYear();
+				    const month = String(now.getMonth() + 1).padStart(2, "0");
+				    const day = String(now.getDate()).padStart(2, "0");
+				    const hours = String(now.getHours()).padStart(2, "0");
+				    const minutes = String(now.getMinutes()).padStart(2, "0");
+				    return `${year}-${month}-${day}-${hours}${minutes}`;
+				}
+				
+
+                static removeEmptyColumns(data) {
+                    if (!data?.length) return [];
+
+                    const validIndices = data[0].reduce((acc, cell, i) => {
+                        if (cell && String(cell).trim()) acc.push(i);
+                        return acc;
+                    }, []);
+
+                    return data.map((row) => validIndices.map((i) => row[i]));
+                }
+
+                static removeHTMLTags(str) {
+                    return typeof str === "string" ? str.replace(/<[^>]*>/g, "") : "";
+                }
+
+
+                static replaceDelimiters(data, delimiters, shouldReplace = true) {
+                    const isEnabled =
+                        typeof shouldReplace === "object" ? shouldReplace?.replaceDelimiter : shouldReplace;
+                    if (!isEnabled || !delimiters?.length || !data?.length) return data;
+
+                    const pattern = delimiters.map(Utility.escapeRegExp).filter(Boolean).join("|");
+                    if (!pattern) return data;
+
+                    const regex = new RegExp(pattern, "g");
+                    return data.map((row) =>
+                        row.map((cell) => (typeof cell === "string" ? cell.replace(regex, " ") : cell))
+                    );
+                }
             }
 
 
             class DataManager {
 
 				constructor(config = {}) {
-
 				        this.config = config;
 				        this.lang = this.config.LANG ?? "en";
 				}
@@ -3619,6 +3604,9 @@
             
             
             class TableManager {
+
+                static EMPTY = "\u0000empty";
+                static OPTION_PAGE = 200;
                 
                 constructor(config = {}, tr = {}) {
                     this.config = config;
@@ -3637,7 +3625,6 @@
                     this.#getElements();
                     Object.freeze(this.els);
 
-
                     let scrollPending = false;
                     window.addEventListener("scroll", () => {
                         if (scrollPending || !this.currentTable) return;
@@ -3652,26 +3639,21 @@
                     });
                 }
 
-
-
-                #resetTableState() {
-                    this.allVirtualRows = [];
-                    this.visibleVirtualRows = [];
-                    this.filters = [];
-                    this.filterCells = [];
-                    this.colOrder = [];
-                    this.collapsedCols = new Set();
-                    this.highlightedCols = new Set();
-                    this.layoutVersion = 0;
-                    this.listVersion = 0;
-                    this.hlTerm = "";
-                    this.hlTermLower = "";
-                    this.filtersEnabled = true;
-                    this.renderedKey = null;
-                    this.renderedRows = [];
-                    this.spacerTop = null;
-                    this.spacerBottom = null;
+                #activeFilters() {
+                    if (!this.filtersEnabled) return [];
+                    const active = [];
+                    this.filters.forEach((f, col) => {
+                        if (f && !TableManager.#isAll(f)) active.push({ col, f });
+                    });
+                    return active;
                 }
+
+
+				static #addTokens(set, token) {
+				    if (typeof token === "string") set.add(token);
+				    else { set.add(token[0]); set.add(token[1]); }
+				}
+
 
 				#adjustColumnWidths(table, headers, data, colCount) {
 				    const filterTr = this.currentFilterRow;
@@ -3748,12 +3730,21 @@
 				            actualTotalWidth += finalWidth;
 				        });
 				    }
-				    
 				    if (filterTr) {
 				        filterTr.style.display = originalFilterDisplay;
 				    }
-				    
 				    table.style.width = actualTotalWidth + "px";
+				}
+
+
+				#adjustTableWidthToHeaders() {
+				    const table = this.currentTable;
+				    if (!table) return;
+				    let width = 0;
+				    for (const th of table.tHead.rows[0].cells) {
+				        width += th.classList.contains("column-collapsed") ? 10 : (parseFloat(th.style.width) || th.offsetWidth);
+				    }
+				    table.style.width = width + "px";
 				}
 
 				
@@ -3810,17 +3801,93 @@
 				    }
 				}
 
-                static EMPTY = "\u0000empty";
-                static OPTION_PAGE = 200;
 
-
-                static #sortKey(token) {
-                    const E = TableManager.EMPTY;
-                    if (Array.isArray(token)) {
-                        return `${token[0] === E ? "" : token[0]} ${token[1] === E ? "" : token[1]}`.trim();
+                applyFilters(state) {
+                    const viewportMin = window.innerHeight - this.headerFilterHeight;
+                    this.els.output.style.minHeight = `${viewportMin}px`;
+                    const active = this.#activeFilters();
+                    const visible = [];
+                    let matching = 0, onlyFile1 = 0, onlyFile2 = 0;
+                    for (const m of this.allVirtualRows) {
+                        if (!this.#passesBase(m, state)) continue;
+                        let ok = true;
+                        for (const a of active) {
+                            if (!TableManager.#cellPasses(a.f, m.tokens[a.col])) { ok = false; break; }
+                        }
+                        if (!ok) continue;
+                        visible.push(m);
+                        if (m.type === "onlyFile1") onlyFile1++;
+                        else if (m.type === "onlyFile2") onlyFile2++;
+                        else matching++;
                     }
-                    return token === E ? "" : token;
+                    this.visibleVirtualRows = visible;
+                    this.hlTerm = state.originalTerm || "";
+                    this.hlTermLower = this.hlTerm.toLowerCase();
+                    this.listVersion++;
+                    this.updateVirtualRows();
+                    return {
+                        visibleCount: visible.length,
+                        totalRows: this.allVirtualRows.length,
+                        stats: { matching, onlyFile1, onlyFile2 },
+                    };
                 }
+
+
+				#buildRowModels(data) {
+				    const S = Comparer.CellStatus;
+				    const E = TableManager.EMPTY;
+				    const models = new Array(data.length);
+				    for (let r = 0; r < data.length; r++) {
+				        const row = data[r];
+				        const len = row.length;
+				        const cells = new Array(len);
+				        const tokens = new Array(len);
+				        const texts = new Array(len);
+				        let hasDeleted = false;
+				        let hasAdded = false;
+				        for (let c = 0; c < len; c++) {
+				            const d = Utility.getCellData(row[c]);
+				            cells[c] = d;
+				            switch (d.type) {
+				                case S.DIFFERENCE: {
+				                    const o = d.oldValue.trim(), n = d.newValue.trim();
+				                    tokens[c] = [o || E, n || E];
+				                    texts[c] = `${d.oldValue} ${d.newValue}`;
+				                    break;
+				                }
+				                case S.DELETED:
+				                    hasDeleted = true;
+				                    tokens[c] = d.oldValue.trim() || E;
+				                    texts[c] = d.oldValue;
+				                    break;
+				                case S.ADDED:
+				                    hasAdded = true;
+				                    tokens[c] = d.newValue.trim() || E;
+				                    texts[c] = d.newValue;
+				                    break;
+				                default:
+				                    tokens[c] = d.value.trim() || E;
+				                    texts[c] = d.value;
+				            }
+				        }
+				        models[r] = {
+				            i: r,
+				            type: (hasDeleted && !hasAdded) ? "onlyFile1" : (!hasDeleted && hasAdded) ? "onlyFile2" : "matching",
+				            cells,
+				            tokens,
+				            search: texts.join("\u0001").toLowerCase(),
+				            el: null,
+				        };
+				    }
+				    return models;
+				}
+
+
+				static #cellPasses(f, token) {
+				    if (typeof token === "string") return TableManager.#isSel(f, token);
+				    return TableManager.#isSel(f, token[0]) || TableManager.#isSel(f, token[1]);
+				}
+				
 
 			    clearOutput() {
 			        this.els.output.style.minHeight = "";
@@ -3923,130 +3990,6 @@
 				    };
 				}
 
-
-				#buildRowModels(data) {
-				    const S = Comparer.CellStatus;
-				    const E = TableManager.EMPTY;
-				    const models = new Array(data.length);
-				    for (let r = 0; r < data.length; r++) {
-				        const row = data[r];
-				        const len = row.length;
-				        const cells = new Array(len);
-				        const tokens = new Array(len);
-				        const texts = new Array(len);
-				        let hasDeleted = false;
-				        let hasAdded = false;
-				        for (let c = 0; c < len; c++) {
-				            const d = Utility.getCellData(row[c]);
-				            cells[c] = d;
-				            switch (d.type) {
-				                case S.DIFFERENCE: {
-				                    const o = d.oldValue.trim(), n = d.newValue.trim();
-				                    tokens[c] = [o || E, n || E];
-				                    texts[c] = `${d.oldValue} ${d.newValue}`;
-				                    break;
-				                }
-				                case S.DELETED:
-				                    hasDeleted = true;
-				                    tokens[c] = d.oldValue.trim() || E;
-				                    texts[c] = d.oldValue;
-				                    break;
-				                case S.ADDED:
-				                    hasAdded = true;
-				                    tokens[c] = d.newValue.trim() || E;
-				                    texts[c] = d.newValue;
-				                    break;
-				                default:
-				                    tokens[c] = d.value.trim() || E;
-				                    texts[c] = d.value;
-				            }
-				        }
-				        models[r] = {
-				            i: r,
-				            type: (hasDeleted && !hasAdded) ? "onlyFile1" : (!hasDeleted && hasAdded) ? "onlyFile2" : "matching",
-				            cells,
-				            tokens,
-				            search: texts.join("\u0001").toLowerCase(),
-				            el: null,
-				        };
-				    }
-				    return models;
-				}
-
-				#rowHtml(m) {
-				    const S = Comparer.CellStatus;
-				    const esc = Utility.escapeHTML;
-				    let html = `<tr data-orig-index="${m.i}" data-row-type="${m.type}"${m.el?.classList.contains("highlighted-row") ? ' class="highlighted-row"' : ""}>`;
-				    for (const c of this.colOrder) {
-				        const { type, value, oldValue, newValue } = m.cells[c];
-				        let content, attrs;
-				        switch (type) {
-				            case S.DIFFERENCE:
-				                content = `<span class="highlight-first">${esc(oldValue)}</span> <span class="highlight-second">${esc(newValue)}</span>`;
-				                attrs = `data-cached-old-val="${esc(oldValue.trim())}" data-cached-new-val="${esc(newValue.trim())}"`;
-				                break;
-				            case S.DELETED:
-				                content = `<span class="highlight-first">${esc(oldValue)}</span>`;
-				                attrs = `data-cached-old-val="${esc(oldValue.trim())}" data-cached-new-val=""`;
-				                break;
-				            case S.ADDED:
-				                content = `<span class="highlight-second">${esc(newValue)}</span>`;
-				                attrs = `data-cached-old-val="" data-cached-new-val="${esc(newValue.trim())}"`;
-				                break;
-				            default:
-				                content = esc(value);
-				                attrs = `data-cached-val="${esc(value.trim())}"`;
-				        }
-				        const cls = [];
-				        if (this.collapsedCols.has(c)) cls.push("column-collapsed");
-				        if (this.highlightedCols.has(c)) cls.push("highlighted-column");
-				        html += `<td data-original-index="${c}" ${attrs}${cls.length ? ` class="${cls.join(" ")}"` : ""}>${content}</td>`;
-				    }
-				    return html + "</tr>";
-				}
-
-
-				#materializeRow(m) {
-				    if (!this.rowTemplate) this.rowTemplate = document.createElement("tbody");
-				    this.rowTemplate.innerHTML = this.#rowHtml(m);
-				    const el = this.rowTemplate.firstElementChild;
-				    this.rowTemplate.replaceChildren();
-				    const byOrig = [];
-				    for (const td of el.cells) byOrig[Number(td.dataset.originalIndex)] = td;
-				    el._cellsByOrig = byOrig;
-				    el._layoutV = this.layoutVersion;
-				    el._hl = "";
-				    m.el = el;
-				    return el;
-				}
-
-
-				#prepareRow(m) {
-				    const el = m.el || this.#materializeRow(m);
-				    if (el._layoutV !== this.layoutVersion) {
-				        const cells = el._cellsByOrig;
-				        for (const c of this.colOrder) {
-				            const td = cells[c];
-				            td.classList.toggle("column-collapsed", this.collapsedCols.has(c));
-				            td.classList.toggle("highlighted-column", this.highlightedCols.has(c));
-				            el.appendChild(td);
-				        }
-				        el._layoutV = this.layoutVersion;
-				    }
-				    if (el._hl !== this.hlTerm) {
-				        if (el._hl) {
-				            for (const span of el.querySelectorAll(".search-highlight")) {
-				                span.replaceWith(span.textContent);
-				            }
-				            el.normalize();
-				        }
-				        if (this.hlTerm && m.search.includes(this.hlTermLower)) {
-				            for (const td of el.cells) this.#highlightNodeText(td, this.hlTerm);
-				        }
-				        el._hl = this.hlTerm;
-				    }
-				    return el;
-				}
 
                 #createTableHeader(headers, uniqueValuesMap, hasEmptyArray, options) {
 				    const thead = document.createElement("thead");
@@ -4230,78 +4173,6 @@
 				}
 
 
-				#showMoreOptions(col) {
-				    const f = this.filters[col];
-				    if (!f) return;
-				    f.limit += TableManager.OPTION_PAGE;
-				    this.#renderOptionList(col, true);
-				}
-
-
-				static #isAll(f) {
-				    return f.mode === "exclude" && f.set.size === 0;
-				}
-
-
-				static #isSel(f, token) {
-				    return f.mode === "exclude" ? !f.set.has(token) : f.set.has(token);
-				}
-
-
-				static #cellPasses(f, token) {
-				    if (typeof token === "string") return TableManager.#isSel(f, token);
-				    return TableManager.#isSel(f, token[0]) || TableManager.#isSel(f, token[1]);
-				}
-
-
-				static #addTokens(set, token) {
-				    if (typeof token === "string") set.add(token);
-				    else { set.add(token[0]); set.add(token[1]); }
-				}
-
-
-				#renderOptionList(col, keepLimit = false) {
-				    const f = this.filters[col];
-				    if (!f) return;
-				    if (!keepLimit) f.limit = TableManager.OPTION_PAGE;
-				    const E = TableManager.EMPTY;
-				    const esc = Utility.escapeHTML;
-				    const { filter_all: textAll, filter_empty: textEmpty } = this.tr[this.lang];
-				    const query = f.input.value.trim().toLowerCase();
-				    const highlight = query ? new RegExp(`(${Utility.escapeRegExp(esc(query))})`, "gi") : null;
-
-				    const shown = [];
-				    for (let k = 0; k < f.values.length; k++) {
-				        if (f.available && !f.available.has(f.values[k])) continue;
-				        if (query && !f.lower[k].includes(query)) continue;
-				        shown.push(k);
-				    }
-
-				    const row = (value, labelHtml, checked, title = "") =>
-				        `<div class="filter-option-row"><input type="checkbox" class="filter-option-checkbox" value="${value}"${checked ? " checked" : ""}><span class="filter-option-label"${title ? ` title="${title}"` : ""}>${labelHtml}</span></div>`;
-
-				    let html = row("select-all", esc(textAll), TableManager.#isAll(f));
-				    if (f.hasEmpty && (!f.available || f.available.has(E))) {
-				        html += row("select-empty", esc(textEmpty), TableManager.#isSel(f, E));
-				    }
-				    const limit = Math.min(shown.length, f.limit);
-				    for (let i = 0; i < limit; i++) {
-				        const v = f.values[shown[i]];
-				        const safe = esc(v);
-				        const label = highlight ? safe.replace(highlight, '<span class="search-highlight">$1</span>') : safe;
-				        html += row(shown[i], label, TableManager.#isSel(f, v), safe);
-				    }
-				    f.hasMore = shown.length > limit;
-				    if (f.hasMore) {
-				        html += `<div class="filter-more">+ ${shown.length - limit} …</div>`;
-				    }
-				    f.list.innerHTML = html;
-				}
-
-
-				#tokenOf(f, cb) {
-				    return cb.value === "select-empty" ? TableManager.EMPTY : f.values[Number(cb.value)];
-				}
 
 			    expandAllColumns() {
 				    const table = this.currentTable;
@@ -4322,16 +4193,6 @@
 				    this.#updateExpandButtonVisibility();
 				}
 
-
-				#adjustTableWidthToHeaders() {
-				    const table = this.currentTable;
-				    if (!table) return;
-				    let width = 0;
-				    for (const th of table.tHead.rows[0].cells) {
-				        width += th.classList.contains("column-collapsed") ? 10 : (parseFloat(th.style.width) || th.offsetWidth);
-				    }
-				    table.style.width = width + "px";
-				}
 
                 #extractUniqueAndEmptyValues(colCount, data) {
                     const uniqueValuesMap = Array.from({ length: colCount }, () => new Set());
@@ -4406,13 +4267,8 @@
                             }
                         }
                     }
-
                     return { uniqueValuesMap, hasEmptyArray };
                 }
-
-
-
-
 
 
                 #getElements() {
@@ -4425,6 +4281,7 @@
                     this.els.resetColOrderBtn = document.getElementById("reset-col-order-btn");
                     this.els.expandAllColsBtn = document.getElementById("expand-all-cols-btn");
                 }
+
 
 				getHtmlForExport(asTable = true, customTitle = "exceldiff", isSingleView = false, meta = {}) {
 				    const outputEl = this.els.output;
@@ -4524,8 +4381,6 @@
 				    `;
 
 				    const appHeader = "";
-
-
 				    const htmlHeaderStart = [
 				        `<!DOCTYPE html>`,
 				        `<html lang="${this.lang}">`,
@@ -4679,16 +4534,13 @@
 				        }
 				    });
 				
-const interactiveScript = this.#getExportInteractiveScript(
-    rows.length,
-    esc(t.tip_collapse_column),
-    esc(t.tip_move_left),
-    esc(t.tip_move_right)
-);
+                    const interactiveScript = this.#getExportInteractiveScript(
+                        rows.length,
+                        esc(t.tip_collapse_column),
+                        esc(t.tip_move_left),
+                        esc(t.tip_move_right)
+                    );
 
-
-
-				
 				    const unit = rows.length === 1 ? t["meta_row_singular"] : t["meta_row_plural"];
 				    const chip = (id, filter, cls) =>
 				        `<label id="export-lbl-${id}" class="status-filter-label"><span id="export-count-${id}"${cls ? ` class="${cls}"` : ""}>0</span><input type="checkbox" class="status-filter-checkbox" data-filter="${filter}" checked></label>`;
@@ -5076,8 +4928,6 @@ const interactiveScript = this.#getExportInteractiveScript(
 									        labelSpan.innerHTML = safeText.replace(regex, '<span class="search-highlight">$1</span>');
 									    }
 									}
-
-
 				                    row.style.display = shouldShow ? "flex" : "none";
 				                });
 
@@ -5498,41 +5348,6 @@ const interactiveScript = this.#getExportInteractiveScript(
 				handleHeaderDoubleClick(header) {
 				    this.#toggleColumnHighlight(header, this.currentTable);
 				}
-				
-				
-                highlightText(node, term) {
-                    this.#highlightNodeText(node, term);
-                }
-
-
-               #highlightNodeText(node, term) {
-                    if (!node || !term) return;
-                    if (node.nodeType === Node.TEXT_NODE) {
-                        const text = node.textContent;
-                        const regex = new RegExp(`(${Utility.escapeRegExp(term)})`, "gi");
-                        const parts = text.split(regex);
-                        if (parts.length > 1) {
-                            const fragment = document.createDocumentFragment();
-                            parts.forEach((part) => {
-                                if (part.toLowerCase() === term.toLowerCase()) {
-                                    const span = document.createElement("span");
-                                    span.className = "search-highlight";
-                                    span.textContent = part;
-                                    fragment.appendChild(span);
-                                                                    } else {
-                                    fragment.appendChild(document.createTextNode(part));
-                                }
-                            });
-                            node.parentNode.replaceChild(fragment, node);
-                        }
-                    } else if (
-                        node.nodeType === Node.ELEMENT_NODE &&
-                        node.nodeName !== "SCRIPT" &&
-                        node.nodeName !== "STYLE"
-                    ) {
-                        Array.from(node.childNodes).forEach((child) => this.#highlightNodeText(child, term));
-                    }
-                }
 
 
                 handleTableFilterChange(changedCheckbox, scrollContainer) {
@@ -5556,21 +5371,71 @@ const interactiveScript = this.#getExportInteractiveScript(
                     }
                     scrollContainer.classList.toggle("filter-active", !TableManager.#isAll(f));
                 }
+                
+				
+                highlightText(node, term) {
+                    this.#highlightNodeText(node, term);
+                }
+
+
+               #highlightNodeText(node, term) {
+                    if (!node || !term) return;
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        const text = node.textContent;
+                        const regex = new RegExp(`(${Utility.escapeRegExp(term)})`, "gi");
+                        const parts = text.split(regex);
+                        if (parts.length > 1) {
+                            const fragment = document.createDocumentFragment();
+                            parts.forEach((part) => {
+                                if (part.toLowerCase() === term.toLowerCase()) {
+                                    const span = document.createElement("span");
+                                    span.className = "search-highlight";
+                                    span.textContent = part;
+                                    fragment.appendChild(span);
+                            } else {
+                                    fragment.appendChild(document.createTextNode(part));
+                                }
+                            });
+                            node.parentNode.replaceChild(fragment, node);
+                        }
+                    } else if (
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        node.nodeName !== "SCRIPT" &&
+                        node.nodeName !== "STYLE"
+                    ) {
+                        Array.from(node.childNodes).forEach((child) => this.#highlightNodeText(child, term));
+                    }
+                }
+
+				static #isAll(f) {
+				    return f.mode === "exclude" && f.set.size === 0;
+				}
+
 
                 #isOrderDefault() {
                     return this.colOrder.every((c, i) => c === i);
                 }
 
 
-                #syncHeaderOrder() {
-                    const thead = this.currentTable?.tHead;
-                    if (!thead) return;
-                    for (const tr of thead.rows) {
-                        const byOrig = [];
-                        for (const cell of tr.cells) byOrig[Number(cell.dataset.originalIndex)] = cell;
-                        for (const c of this.colOrder) tr.appendChild(byOrig[c]);
-                    }
-                }
+				static #isSel(f, token) {
+				    return f.mode === "exclude" ? !f.set.has(token) : f.set.has(token);
+				}
+
+
+				#materializeRow(m) {
+				    if (!this.rowTemplate) this.rowTemplate = document.createElement("tbody");
+				    this.rowTemplate.innerHTML = this.#rowHtml(m);
+				    const el = this.rowTemplate.firstElementChild;
+				    this.rowTemplate.replaceChildren();
+				    const byOrig = [];
+				    for (const td of el.cells) byOrig[Number(td.dataset.originalIndex)] = td;
+				    el._cellsByOrig = byOrig;
+				    el._layoutV = this.layoutVersion;
+				    el._hl = "";
+				    m.el = el;
+				    return el;
+				}
+
 
                 #moveColumn(colIndex, direction) {
                     if (!this.currentTable) return;
@@ -5583,6 +5448,80 @@ const interactiveScript = this.#getExportInteractiveScript(
                     this.#updateMoveButtonsState();
                     this.#updateResetButtonVisibility();
                 }
+
+
+                #passesBase(m, state) {
+                    if (!state.singleView && !state.rtf[m.type]) return false;
+                    return !state.term || m.search.includes(state.term);
+                }
+
+
+				#prepareRow(m) {
+				    const el = m.el || this.#materializeRow(m);
+				    if (el._layoutV !== this.layoutVersion) {
+				        const cells = el._cellsByOrig;
+				        for (const c of this.colOrder) {
+				            const td = cells[c];
+				            td.classList.toggle("column-collapsed", this.collapsedCols.has(c));
+				            td.classList.toggle("highlighted-column", this.highlightedCols.has(c));
+				            el.appendChild(td);
+				        }
+				        el._layoutV = this.layoutVersion;
+				    }
+				    if (el._hl !== this.hlTerm) {
+				        if (el._hl) {
+				            for (const span of el.querySelectorAll(".search-highlight")) {
+				                span.replaceWith(span.textContent);
+				            }
+				            el.normalize();
+				        }
+				        if (this.hlTerm && m.search.includes(this.hlTermLower)) {
+				            for (const td of el.cells) this.#highlightNodeText(td, this.hlTerm);
+				        }
+				        el._hl = this.hlTerm;
+				    }
+				    return el;
+				}
+
+
+				#renderOptionList(col, keepLimit = false) {
+				    const f = this.filters[col];
+				    if (!f) return;
+				    if (!keepLimit) f.limit = TableManager.OPTION_PAGE;
+				    const E = TableManager.EMPTY;
+				    const esc = Utility.escapeHTML;
+				    const { filter_all: textAll, filter_empty: textEmpty } = this.tr[this.lang];
+				    const query = f.input.value.trim().toLowerCase();
+				    const highlight = query ? new RegExp(`(${Utility.escapeRegExp(esc(query))})`, "gi") : null;
+
+				    const shown = [];
+				    for (let k = 0; k < f.values.length; k++) {
+				        if (f.available && !f.available.has(f.values[k])) continue;
+				        if (query && !f.lower[k].includes(query)) continue;
+				        shown.push(k);
+				    }
+
+				    const row = (value, labelHtml, checked, title = "") =>
+				        `<div class="filter-option-row"><input type="checkbox" class="filter-option-checkbox" value="${value}"${checked ? " checked" : ""}><span class="filter-option-label"${title ? ` title="${title}"` : ""}>${labelHtml}</span></div>`;
+
+				    let html = row("select-all", esc(textAll), TableManager.#isAll(f));
+				    if (f.hasEmpty && (!f.available || f.available.has(E))) {
+				        html += row("select-empty", esc(textEmpty), TableManager.#isSel(f, E));
+				    }
+				    const limit = Math.min(shown.length, f.limit);
+				    for (let i = 0; i < limit; i++) {
+				        const v = f.values[shown[i]];
+				        const safe = esc(v);
+				        const label = highlight ? safe.replace(highlight, '<span class="search-highlight">$1</span>') : safe;
+				        html += row(shown[i], label, TableManager.#isSel(f, v), safe);
+				    }
+				    f.hasMore = shown.length > limit;
+				    if (f.hasMore) {
+				        html += `<div class="filter-more">+ ${shown.length - limit} …</div>`;
+				    }
+				    f.list.innerHTML = html;
+				}
+
 
 				renderTable(headers, data, options = {}) {
 				    this.clearOutput();
@@ -5615,53 +5554,6 @@ const interactiveScript = this.#getExportInteractiveScript(
 				    this.#updateResetButtonVisibility();
 				}
 
-                #activeFilters() {
-                    if (!this.filtersEnabled) return [];
-                    const active = [];
-                    this.filters.forEach((f, col) => {
-                        if (f && !TableManager.#isAll(f)) active.push({ col, f });
-                    });
-                    return active;
-                }
-
-
-                #passesBase(m, state) {
-                    if (!state.singleView && !state.rtf[m.type]) return false;
-                    return !state.term || m.search.includes(state.term);
-                }
-
-
-                applyFilters(state) {
-                    const viewportMin = window.innerHeight - this.headerFilterHeight;
-                    this.els.output.style.minHeight = `${viewportMin}px`;
-                    const active = this.#activeFilters();
-                    const visible = [];
-                    let matching = 0, onlyFile1 = 0, onlyFile2 = 0;
-                    for (const m of this.allVirtualRows) {
-                        if (!this.#passesBase(m, state)) continue;
-                        let ok = true;
-                        for (const a of active) {
-                            if (!TableManager.#cellPasses(a.f, m.tokens[a.col])) { ok = false; break; }
-                        }
-                        if (!ok) continue;
-                        visible.push(m);
-                        if (m.type === "onlyFile1") onlyFile1++;
-                        else if (m.type === "onlyFile2") onlyFile2++;
-                        else matching++;
-                    }
-                    this.visibleVirtualRows = visible;
-                    this.hlTerm = state.originalTerm || "";
-                    this.hlTermLower = this.hlTerm.toLowerCase();
-                    this.listVersion++;
-                    this.updateVirtualRows();
-                    return {
-                        visibleCount: visible.length,
-                        totalRows: this.allVirtualRows.length,
-                        stats: { matching, onlyFile1, onlyFile2 },
-                    };
-                }
-
-
 
                 refreshDropdowns(state, activeDropdown = null) {
                     if (!this.filtersEnabled || this.filters.length === 0) return;
@@ -5692,6 +5584,7 @@ const interactiveScript = this.#getExportInteractiveScript(
                         this.#renderOptionList(c, true);
                     }
                 }
+
 
 				renderText(headers, data, { includeEmptyLines, columnDelimiter, valueDelimiter }) {
 				    this.clearOutput();
@@ -5833,7 +5726,6 @@ const interactiveScript = this.#getExportInteractiveScript(
                 }
 
 
-
 				resetColumnOrder() {
 				    if (!this.currentTable) return;
 				    this.colOrder.sort((a, b) => a - b);
@@ -5845,12 +5737,65 @@ const interactiveScript = this.#getExportInteractiveScript(
 				}
 
 
+                #resetTableState() {
+                    this.allVirtualRows = [];
+                    this.visibleVirtualRows = [];
+                    this.filters = [];
+                    this.filterCells = [];
+                    this.colOrder = [];
+                    this.collapsedCols = new Set();
+                    this.highlightedCols = new Set();
+                    this.layoutVersion = 0;
+                    this.listVersion = 0;
+                    this.hlTerm = "";
+                    this.hlTermLower = "";
+                    this.filtersEnabled = true;
+                    this.renderedKey = null;
+                    this.renderedRows = [];
+                    this.spacerTop = null;
+                    this.spacerBottom = null;
+                }
 
+				
+				#rowHtml(m) {
+				    const S = Comparer.CellStatus;
+				    const esc = Utility.escapeHTML;
+				    let html = `<tr data-orig-index="${m.i}" data-row-type="${m.type}"${m.el?.classList.contains("highlighted-row") ? ' class="highlighted-row"' : ""}>`;
+				    for (const c of this.colOrder) {
+				        const { type, value, oldValue, newValue } = m.cells[c];
+				        let content, attrs;
+				        switch (type) {
+				            case S.DIFFERENCE:
+				                content = `<span class="highlight-first">${esc(oldValue)}</span> <span class="highlight-second">${esc(newValue)}</span>`;
+				                attrs = `data-cached-old-val="${esc(oldValue.trim())}" data-cached-new-val="${esc(newValue.trim())}"`;
+				                break;
+				            case S.DELETED:
+				                content = `<span class="highlight-first">${esc(oldValue)}</span>`;
+				                attrs = `data-cached-old-val="${esc(oldValue.trim())}" data-cached-new-val=""`;
+				                break;
+				            case S.ADDED:
+				                content = `<span class="highlight-second">${esc(newValue)}</span>`;
+				                attrs = `data-cached-old-val="" data-cached-new-val="${esc(newValue.trim())}"`;
+				                break;
+				            default:
+				                content = esc(value);
+				                attrs = `data-cached-val="${esc(value.trim())}"`;
+				        }
+				        const cls = [];
+				        if (this.collapsedCols.has(c)) cls.push("column-collapsed");
+				        if (this.highlightedCols.has(c)) cls.push("highlighted-column");
+				        html += `<td data-original-index="${c}" ${attrs}${cls.length ? ` class="${cls.join(" ")}"` : ""}>${content}</td>`;
+				    }
+				    return html + "</tr>";
+				}				
+				
+				
                 setStatus(html = "") {
                     if (!this.els.status) return;
                     this.els.status.innerHTML = html;
                     this.els.status.style.visibility = html ? "visible" : "hidden";
                 }
+
 
                 setFilterRowVisibility(visible) {
                     this.filtersEnabled = visible;
@@ -5858,6 +5803,34 @@ const interactiveScript = this.#getExportInteractiveScript(
                         this.currentFilterRow.style.display = visible ? "table-row" : "none";
                     }
                 }
+
+
+				#showMoreOptions(col) {
+				    const f = this.filters[col];
+				    if (!f) return;
+				    f.limit += TableManager.OPTION_PAGE;
+				    this.#renderOptionList(col, true);
+				}
+
+                static #sortKey(token) {
+                    const E = TableManager.EMPTY;
+                    if (Array.isArray(token)) {
+                        return `${token[0] === E ? "" : token[0]} ${token[1] === E ? "" : token[1]}`.trim();
+                    }
+                    return token === E ? "" : token;
+                }
+
+
+                #syncHeaderOrder() {
+                    const thead = this.currentTable?.tHead;
+                    if (!thead) return;
+                    for (const tr of thead.rows) {
+                        const byOrig = [];
+                        for (const cell of tr.cells) byOrig[Number(cell.dataset.originalIndex)] = cell;
+                        for (const c of this.colOrder) tr.appendChild(byOrig[c]);
+                    }
+                }
+
 
 				toggleColumnCollapse(th) {
 				    const table = this.currentTable;
@@ -5884,6 +5857,7 @@ const interactiveScript = this.#getExportInteractiveScript(
 				    this.#updateExpandButtonVisibility();
 				}
 
+
 				#toggleColumnHighlight(header, table) {
 				    if (!table) return;
 				    const col = Number(header.dataset.originalIndex);
@@ -5895,6 +5869,10 @@ const interactiveScript = this.#getExportInteractiveScript(
 				    this.updateVirtualRows();
 				}
 
+
+				#tokenOf(f, cb) {
+				    return cb.value === "select-empty" ? TableManager.EMPTY : f.values[Number(cb.value)];
+				}
 
 
 				#updateExistingStatus(data) {
@@ -5961,14 +5939,11 @@ const interactiveScript = this.#getExportInteractiveScript(
                     });
                 }
 
-				
-
 
                 #updateResetButtonVisibility() {
                     if (!this.els.resetColOrderBtn) return;
                     this.els.resetColOrderBtn.classList.toggle('hidden', this.#isOrderDefault());
                 }
-
 
 
 				updateVirtualRows(forceMeasure = false, forceStartAtZero = false) {
@@ -5984,7 +5959,6 @@ const interactiveScript = this.#getExportInteractiveScript(
 				        this.renderedKey = null;
 				        return;
 				    }
-
 
 				    if (this.renderedRows.length > 0) {
 				        let sum = 0;
@@ -6209,9 +6183,11 @@ const interactiveScript = this.#getExportInteractiveScript(
                     );
                 }
 
+
                 isColumnFilterActive() {
                     return Boolean(this.els.activateFilter?.checked);
                 }
+
 
                 reset(isSoftReset = false) {
                     if (!isSoftReset) {
