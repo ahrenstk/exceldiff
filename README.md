@@ -7,7 +7,6 @@
 🌐 **Available Versions:** [`exceldiff.html` (English)](exceldiff.html) | [`exceldiff-de.html` (German)](exceldiff-de.html)
 
 
-
 *Note: The respective language is pre-configured in each file at `class App static Config`. You can easily add and contribute new languages in the code inside `class App static Translations`.*
 
 *Download the file and open it in any modern browser to start.*
