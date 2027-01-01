@@ -2,8 +2,8 @@
 <html lang="en">
   <!--===========================================================================
   exceldiff
-  - File:    exceldiff.html v2026-12-31
-  - License: MIT License (c) 2026 Heinrich Ahrens
+  - File:    exceldiff.html v2027-01-01
+  - License: MIT License (c) 2027 Heinrich Ahrens
   - URL:     https://github.com/ahrenstk/exceldiff
   ===========================================================================
   THIRD-PARTY COMPONENTS:
@@ -348,9 +348,6 @@
       .col-move-btn.disabled {
         visibility: hidden;
       }
-      .column-hidden {
-        opacity: 0.6;
-      }
       .custom-table {
         margin-right: 0px;
       }
@@ -547,8 +544,7 @@
         font-size: 13px;
         font-weight: 400;
       }
-      .meta_disclaimer,
-      .disclaimer {
+      .meta_disclaimer {
         color: var(--text-muted);
         display: block;
         font-size: 10.5px;
@@ -947,8 +943,7 @@
             VALUE_DELIMITER: "~",
             DUPLICATE_DELIMITER: "#",
             MAX_KEY_SEARCH_SIZE: 4,
-            MISMATCHED_ROWS_THRESHOLD: 0.2,
-            ANSI_ENCODING_MAP: "windows-1252",
+            MISMATCHED_ROWS_THRESHOLD: 0.2
         });
 
         static Translations = Object.freeze({
@@ -958,11 +953,9 @@
               action_save_csv: "Save as CSV",
               action_save_html: "Save as HTML",
 
-              error_excel_prefix: "(Excel)",
               error_file1_parsing: "Error while parsing File 1.",
               error_file1_read: "Error reading File 1.",
               error_file1_unsupported_format: "Unsupported file format for File 1:",
-              error_file2_empty_general: "File 2 is empty and cannot be processed.",
               error_file2_parsing: "Error while parsing File 2.",
               error_file2_read: "Error reading File 2.",
               error_file2_unsupported_format: "Unsupported file format for File 2:",
@@ -997,7 +990,6 @@
               meta_row_singular: "entry",
               meta_search_placeholder: "Search…",
               meta_title: ".xlsx, .ods & .csv comparison made easy",
-              meta_unknown: "Unknown",
 
               opt_add_blank_lines: "Add blank lines",
               opt_merge_duplicates: "Merge duplicates in File 1",
@@ -1040,7 +1032,6 @@
               action_save_csv: "Als CSV speichern",
               action_save_html: "Als HTML speichern",
 
-              error_excel_prefix: "(Excel)",
               error_file1_parsing: "Fehler beim Parsen der 1. Datei.",
               error_file1_read: "Fehler beim Einlesen der 1. Datei.",
               error_file1_unsupported_format: "Nicht unterstütztes Dateiformat bei der 1. Datei:",
@@ -1078,7 +1069,6 @@
               meta_row_singular: "Eintrag",
               meta_search_placeholder: "Suchen…",
               meta_title: ".xlsx, .ods & .csv einfach vergleichen",
-              meta_unknown: "Unbekannt",
 
               opt_add_blank_lines: "Leerzeilen einfügen",
               opt_merge_duplicates: "Duplikate in 1. Datei konsolidieren",
@@ -1715,6 +1705,10 @@
           case "export-html": {
             this.view.clearWarnings();
             const asTable = this.view.els.asTable.checked;
+            if (!asTable) {
+              this.view.showWarning("file1", "error_no_content_to_save");
+              break;
+            }
             const customTitle = Utility.getTimestamp();
             const isSingleView = ["file1", "file2", "merge"].includes(this.state.currentViewMode);
             const htmlContent = this.tableManager.getHtmlForExport(asTable, customTitle, isSingleView, {
@@ -2813,7 +2807,7 @@
           } catch (err) {
             throw {
               messageKey: fileIndex === 1 ? "error_file1_read" : "error_file2_read",
-              details: `(Excel) ${err.message}`
+              details: err.message
             };
           }
         }
@@ -2864,22 +2858,21 @@
               const errorKey = fileIndex === 1 ? "error_file1_read" : "error_file2_read";
 
               if (err) {
-                return reject({ messageKey: errorKey, details: `(ODS) ${err.message}` });
+                return reject({ messageKey: errorKey, details: err.message });
               }
               const contentXmlData = unzipped["content.xml"];
               if (!contentXmlData) {
                 return reject({
-                  messageKey: errorKey,
-                  details: "(ODS) content.xml missing"
+                  messageKey: "error_ods_content_missing"
                 });
               }
+
               try {
                 const xmlString = new TextDecoder("utf-8").decode(contentXmlData);
                 const parseFn = typeof tXmlInstance === "function" ? tXmlInstance : tXmlInstance.parse;
                 if (!parseFn) {
                   throw {
-                    messageKey: errorKey,
-                    details: "(ODS) Parser missing"
+                    messageKey: "error_ods_parser_missing"
                   };
                 }
 
@@ -2934,11 +2927,15 @@
                     .filter((row) => row.length > 0 && row.some((cell) => cell.trim() !== ""));
                     resolve(this.#normalizeRows(allRows));
                   } catch (parseErr) {
+                    if (parseErr.messageKey) {
+                    reject(parseErr);
+                  } else {
                     reject({
-                        messageKey: errorKey,
-                        details: `(ODS) ${parseErr.messageKey ? parseErr.details : parseErr.message}`,
+                      messageKey: errorKey,
+                      details: parseErr.message,
                     });
                   }
+                }
               });
           });
         }
@@ -4325,7 +4322,6 @@
             .export-meta { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
             #export-visible-count { color: var(--text-color); font-weight: 650; }
             #export-total-count { color: var(--text-color); font-weight: 550; }
-            .export-text .text-header { top: 0; }
             .export-page .search-status-wrapper {
               top: 0;
               height: 60px;
@@ -4415,28 +4411,11 @@
           ].join("\n");
 
           if (!asTable) {
-            const outputClone = outputEl.cloneNode(true);
-            outputClone.querySelectorAll("script").forEach((s) => s.remove());
-            outputClone.querySelectorAll(".search-highlight").forEach((span) => {
-              span.replaceWith(document.createTextNode(span.textContent));
-            });
-            return [
-              htmlHeaderStart,
-              `<body class="is-ready export-page export-text">`,
-              `<div class="page-wrapper">`,
-              appHeader,
-              `  <div class="bottom-container"><div id="output" class="output">`,
-              outputClone.innerHTML.trim(),
-              `  </div></div>`,
-              `</div>`,
-              `</body>`,
-              `</html>`,
-            ].join("\n");
+            return null;
           }
 
           const tableElement = this.currentTable;
           if (!tableElement) return null;
-
           const table = tableElement.cloneNode(true);
           const tbody = table.querySelector("tbody");
           if (tbody) {
@@ -5546,7 +5525,6 @@
           table.className = "custom-table";
           this.currentTable = table;
           table.appendChild(this.#createTableHeader(headers, uniqueValuesMap, hasEmptyArray, options));
-          this.filterCells = Array.from(this.currentFilterRow.children);
           table.appendChild(document.createElement("tbody"));
 
           this.allVirtualRows = this.#buildRowModels(data);
@@ -5752,7 +5730,6 @@
           this.allVirtualRows = [];
           this.visibleVirtualRows = [];
           this.filters = [];
-          this.filterCells = [];
           this.colOrder = [];
           this.collapsedCols = new Set();
           this.highlightedCols = new Set();
@@ -6173,13 +6150,10 @@
           this.els.file2Name = document.getElementById("file2-name");
           this.els.globalSearch = document.getElementById("meta_search_placeholder");
           this.els.hideIdenticalColumns = document.getElementById("hide-identical-columns");
-          this.els.hideIdenticalColumnsContainer = document.getElementById("hide-identical-columns-container");
           this.els.includeEmptyLines = document.getElementById("include-empty-lines");
           this.els.i18n = {};
           this.els.keyColumnContainer = document.getElementById("key-column-container");
-          this.els.mainContainer = document.querySelector(".main-container") || document.body;
           this.els.onlyDifferences = document.getElementById("only-differences");
-          this.els.onlyDifferencesContainer = document.getElementById("only-differences-container");
           this.els.output = document.getElementById("output");
           this.els.outputOptionsContainer = document.getElementById("output-options-container");
           this.els.replaceDelimiterContainer = document.getElementById("replace-delimiter-container");
@@ -6267,7 +6241,6 @@
       });
 
     </script>
-
 
 
      
