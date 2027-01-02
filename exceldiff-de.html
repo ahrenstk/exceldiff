@@ -2,7 +2,7 @@
 <html lang="en">
   <!--===========================================================================
   exceldiff
-  - File:    exceldiff.html v2027-01-01
+  - File:    exceldiff.html v2027-01-02
   - License: MIT License (c) 2027 Heinrich Ahrens
   - URL:     https://github.com/ahrenstk/exceldiff
   ===========================================================================
@@ -64,8 +64,6 @@
     <title>exceldiff</title>
     <meta name="description" content="Compare two .xlsx, .ods or .csv files in your browser. 100% local, nothing is uploaded.">
     <link rel="icon" href="data:,">
-
-
     <style>
       :root {
         --bg-main: #ffffff;
@@ -815,10 +813,8 @@
         contain: layout style;
       }
     </style>
-
   </head>
   <body>
-
     <div class="page-wrapper">
       <div class="top-container">
         <div class="main-container">
@@ -845,7 +841,6 @@
                   <span id="file2-name" class="file-name"></span>
                 </div>
               </div>
-
             </div>
           </div>
           <div class="options-wrapper">
@@ -887,7 +882,6 @@
                     <input type="checkbox" id="unify-dates" checked>
                     <label for="unify-dates" id="opt_unify_dates"></label>
                   </div>
-
                   <div id="replace-delimiter-container" class="hidden">
                     <input type="checkbox" id="replace-delimiter-with-space">
                     <label for="replace-delimiter-with-space" id="opt_replace_delimiter"></label>
@@ -908,7 +902,6 @@
               <button id="opt_merge_duplicates" class="button-green" data-action="merge-duplicates"></button>
               <button id="action_reset" class="button-blue" data-action="action_reset"></button>
             </div>
-
             <div id="warnings" role="status" aria-live="polite"></div>
           </div>
         </div>
@@ -1108,7 +1101,6 @@
 
         });
 
-
         constructor() {
           this.config = App.Config;
           this.tr = App.Translations;
@@ -1150,7 +1142,6 @@
           this.tableManager = new TableManager(this.config, this.tr);
           this.#initializeApp();
         }
-
 
         #addEventListeners() {
           document.addEventListener("click", (e) => this.#handleGlobalClick(e));
@@ -1277,7 +1268,6 @@
           }, false);
         }
 
-
         #applyAllFilters(activeDropdown = null) {
           const outputEl = this.tableManager.els.output;
           const originalSearchTerm = this.tableManager.getOriginalSearchTerm();
@@ -1291,7 +1281,6 @@
           }
           this.#updateScrollTriggerPoint();
         }
-
 
         #displayDifferences(differences, headers, formData, stats) {
           const changeTypes = [
@@ -1377,7 +1366,6 @@
           }
           this.#updateScrollTriggerPoint();
         }
-
 
         async #executeComparison() {
           this.tableManager.clearOutput();
@@ -1519,7 +1507,6 @@
           }
         }
 
-
         #filterState() {
           return {
             rtf: this.state.rowTypeFilters || { matching: true, onlyFile1: true, onlyFile2: true },
@@ -1528,7 +1515,6 @@
             originalTerm: this.tableManager.getOriginalSearchTerm(),
           };
         }
-
 
         #filterTableOutput(activeDropdown = null) {
           const state = this.#filterState();
@@ -1540,7 +1526,6 @@
             this.tableManager.refreshDropdowns(state, activeDropdown);
           }, 10);
         }
-
 
         #filterTextOutput(outputEl, searchTerm, originalSearchTerm) {
           const lines = this.tableManager.textLines || [];
@@ -1600,7 +1585,6 @@
             onlyFile2: visibleOnlyFile2,
           });
         }
-
 
         #findBestCompositeKey(headers1, headers2, data1, data2) {
           if (!data1 || data1.length < 2 || !data2 || data2.length < 2) return [];
@@ -1672,7 +1656,6 @@
 
           return [];
         }
-
 
         #handleAction(action) {
           const viewChangingActions = ["compare", "merge-duplicates", "action_reset", "show-file1", "show-file2"];
@@ -1787,7 +1770,6 @@
           }
         }
 
-
         async #handleFileSelect(fileInputId) {
           if (fileInputId === "file1") {
             this.view.reset(true);
@@ -1849,7 +1831,6 @@
             }
           }
         }
-
 
         #handleGlobalChange(e) {
           const target = e.target;
@@ -1920,7 +1901,6 @@
           }
         }
 
-
         #handleGlobalClick(e) {
           const button = e.target.closest("[data-action]");
           if (button) {
@@ -1978,7 +1958,6 @@
           }
         }
 
-
         #handleGlobalDoubleClick(e) {
           const table = this.tableManager.currentTable;
           if (!table || !table.contains(e.target)) return;
@@ -2003,7 +1982,6 @@
             }
           }
         }
-
 
         #handleToggleAllInColumnSelection(target, container) {
           const namePrefix = container.id === "checkboxes-file1" ? "file1-col" : "file2-col";
@@ -2036,14 +2014,12 @@
           }
         }
 
-
         #initializeApp() {
           this.view.reset();
           this.#toggleTableOptions();
           this.#addEventListeners();
           this.view.els.body.classList.add("is-ready");
         }
-
 
         async #mergeDuplicates() {
           this.state.currentViewMode = "merge";
@@ -2148,7 +2124,6 @@
           }
         }
 
-
         #onFirstFileSelected(headers) {
           this.state.file2Data = null;
           this.state.file2Headers = [];
@@ -2175,7 +2150,6 @@
 
         }
 
-
         #onSecondFileSelected(headers) {
           const autoDetectedKeys = this.#findBestCompositeKey(
             this.state.file1Headers,
@@ -2199,7 +2173,6 @@
           this.#toggleHideIdenticalColumns();
         }
 
-
         #rerenderView() {
           switch (this.state.currentViewMode) {
           case "compare":
@@ -2216,7 +2189,6 @@
             break;
           }
         }
-
 
         #setupDropZone(zone, input, fileInputId) {
           if (!zone) return;
@@ -2251,7 +2223,6 @@
             input.dispatchEvent(new Event("change", { bubbles: true }));
           });
         }
-
 
         async #showFile(fileKey) {
           this.state.currentViewMode = fileKey;
@@ -2327,7 +2298,6 @@
           }
         }
 
-
         #syncKeyCheckboxes() {
           const checkedKeyNames = new Set(
             Array.from(this.view.els.checkboxes.querySelectorAll("input:checked"), (cb) => {
@@ -2357,7 +2327,6 @@
           });
         }
 
-
         #syncOptionsState() {
           this.state.options = {
             asTable: this.view.els.asTable.checked,
@@ -2369,7 +2338,6 @@
             unifyDates: this.view.els.unifyDates.checked,
           };
         }
-
 
         #syncSelectionState() {
           const getCheckedValues = (container, selector) => {
@@ -2388,11 +2356,9 @@
           );
         }
 
-
         #toggleFilterActivation() {
           this.tableManager.setFilterRowVisibility(this.view.isColumnFilterActive());
         }
-
 
         #toggleHideIdenticalColumns(allColumnsAreDifferent = false) {
           const isChecked = this.view.els.onlyDifferences.checked;
@@ -2405,7 +2371,6 @@
             if (!isChecked) this.view.els.hideIdenticalColumns.checked = false;
           }
         }
-
 
         #toggleTableOptions() {
           const els = this.view.els;
@@ -2423,7 +2388,6 @@
           this.#toggleFilterActivation();
         }
 
-
         #updateScrollTriggerPoint() {
           const searchWrapper = this.view.els.searchStatusWrapper;
           if (!searchWrapper || !searchWrapper.parentElement) {
@@ -2433,7 +2397,6 @@
           const rect = searchWrapper.parentElement.getBoundingClientRect();
           this.scrollTriggerPoint = Math.round(rect.top + window.scrollY);
         }
-
 
         #updateUIStatus(visibleCount, totalCount, stats = null) {
           if (!this.tableManager.els.status) return;
@@ -2460,7 +2423,6 @@
         }
       }
 
-
       class Utility {
 
         static #downloadFile(content, mimeType, fileExtension) {
@@ -2475,28 +2437,23 @@
           URL.revokeObjectURL(url);
         }
 
-
         static escapeHTML(str) {
           if (str == null) return "";
           const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
           return String(str).replace(/[&<>"']/g, (m) => map[m]);
         }
 
-
         static escapeRegExp(str) {
           return typeof str === "string" ? str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "";
         }
-
 
         static exportAsCSV(selectedText) {
           this.#downloadFile(`\uFEFF${selectedText}`, "text/csv", "csv");
         }
 
-
         static exportAsHTML(htmlContent) {
           this.#downloadFile(htmlContent, "text/html", "html");
         }
-
 
         static formatDates(data, unify = true, lang = "en") {
           if (!data || !Array.isArray(data)) return data;
@@ -2507,7 +2464,6 @@
               return row.map(cell => this.#formatSingleCellDate(cell, deRegex, usRegex, unify, lang));
           });
         }
-
 
         static #formatSingleCellDate(cell, deRegex, usRegex, unify, lang) {
           if (cell instanceof Date) {
@@ -2549,7 +2505,6 @@
           return cell;
         }
 
-
         static getCellData(cellObj) {
           if (cellObj == null) {
             return { type: Comparer.CellStatus.UNCHANGED, value: "", oldValue: "", newValue: "" };
@@ -2569,7 +2524,6 @@
             newValue: cellObj.newValue != null ? String(cellObj.newValue) : value,
           };
         }
-
 
         static getOptimalColumnWidth(headerText, maxDataLength) {
           const dataWidth = Math.max(maxDataLength, 6) * 7 + 12;
@@ -2608,7 +2562,6 @@
           return Math.max(dataWidth, headerWidth, minWordWidth, 120);
         }
 
-
         static getTimestamp() {
           const now = new Date();
           const year = now.getFullYear();
@@ -2618,7 +2571,6 @@
           const minutes = String(now.getMinutes()).padStart(2, "0");
           return `${year}-${month}-${day}-${hours}${minutes}`;
         }
-
 
         static removeEmptyColumns(data) {
           if (!data?.length) return [];
@@ -2633,7 +2585,6 @@
         static removeHTMLTags(str) {
           return typeof str === "string" ? str.replace(/<[^>]*>/g, "") : "";
         }
-
 
         static replaceDelimiters(data, delimiters, shouldReplace = true) {
           const isEnabled =
@@ -2650,14 +2601,12 @@
         }
       }
 
-
       class DataManager {
 
         constructor(config = {}) {
           this.config = config;
           this.lang = this.config.LANG ?? "en";
         }
-
 
         async #detectEncoding(file) {
           return new Promise((resolve) => {
@@ -2724,7 +2673,6 @@
           });
         }
 
-
         #normalizeRows(rows) {
           if (!rows?.length) return [];
 
@@ -2755,7 +2703,6 @@
           return validRows;
         }
 
-
         async #parseCSV(file, encoding = "UTF-8", fileIndex = 1) {
           const encodingParam = encoding;
           return new Promise((resolve, reject) => {
@@ -2780,7 +2727,6 @@
               }
           });
         }
-
 
         async #parseExcel(file, fileIndex = 1) {
           if (typeof readXlsxFile === "undefined" && typeof readSheet === "undefined") {
@@ -2812,7 +2758,6 @@
           }
         }
 
-
         async parseFile(file, fileIndex = 1, encoding = "UTF-8") {
           const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
           let parsedData;
@@ -2837,7 +2782,6 @@
           }
           return this.#validateAndStructureData(parsedData, fileIndex);
         }
-
 
         async #parseODS(file, fileIndex = 1) {
           if (typeof fflate === "undefined") {
@@ -2939,7 +2883,6 @@
               });
           });
         }
-
 
         #validateAndStructureData(parsedData, fileIndex) {
           if (!parsedData || parsedData.length === 0) {
@@ -3052,7 +2995,6 @@
         }
       }
 
-
       class Comparer {
 
         static RowStatus = Object.freeze({
@@ -3069,12 +3011,10 @@
           ADDED: "added",
         });
 
-
         constructor(config = {}) {
           this.config = config;
           this.lang = this.config.LANG ?? "en";
         }
-
 
         #buildDataMap(data1, data2, cols1, cols2, keyIndices1, keyIndices2, delimiters) {
           const headers1 = data1[0] || [];
@@ -3207,7 +3147,6 @@
           };
         }
 
-
         #buildHeaderIndexMaps(headers1, headers2, cols1, cols2, rawKeyColumns) {
           const headerMap1 = new Map(
             cols1.map((colIdx, i) => [String(headers1[colIdx] || "").trim(), i]).filter(([h]) => h !== "")
@@ -3247,7 +3186,6 @@
 
           return { headerMap1, headerMap2, keyIndices1, keyIndices2 };
         }
-
 
         compareFiles(data1, data2, options) {
           const { keyColumns: rawKeyColumns, cols1, cols2, valueDelimiter, columnDelimiter } = options;
@@ -3297,7 +3235,6 @@
             stats: diffRes.stats,
           };
         }
-
 
         #createDiffRows(dataMap, allHeaders, headerMap1, headerMap2, keyHeaderNamesSet) {
           const allHeadersCount = allHeaders.length;
@@ -3407,7 +3344,6 @@
           };
         }
 
-
         processDuplicateConsolidation(data, selectedColumns, duplicateDelimiter, options = {}) {
           duplicateDelimiter = duplicateDelimiter || this.config.DUPLICATE_DELIMITER;
           if (!data || data.length < 2) return { success: true, data: [] };
@@ -3494,7 +3430,6 @@
 
           return { success: true, data: processedRows };
         }
-
 
         #validateKeyUniqueness(data, fileName, keyColumns, delimiters) {
           const warnings = [];
@@ -3588,7 +3523,6 @@
         }
       }
 
-
       class TableManager {
 
         static EMPTY = "\u0000empty";
@@ -3634,12 +3568,10 @@
           return active;
         }
 
-
         static #addTokens(set, token) {
           if (typeof token === "string") set.add(token);
           else { set.add(token[0]); set.add(token[1]); }
         }
-
 
         #adjustColumnWidths(table, headers, data, colCount) {
           const filterTr = this.currentFilterRow;
@@ -3722,7 +3654,6 @@
           table.style.width = actualTotalWidth + "px";
         }
 
-
         #adjustTableWidthToHeaders() {
           const table = this.currentTable;
           if (!table) return;
@@ -3732,7 +3663,6 @@
           }
           table.style.width = width + "px";
         }
-
 
         #applyColumnSorting(header, table) {
           if (!table || this.allVirtualRows.length === 0) return;
@@ -3763,7 +3693,7 @@
                 <polyline points="${arrowPoints}"></polyline>
                 </svg>
                 `;
-           }
+            }
 
             const modifier = nextSort === "asc" ? 1 : -1;
             const compare = this.collator.compare;
@@ -3797,7 +3727,6 @@
           }
         }
 
-
         applyFilters(state) {
           const viewportMin = window.innerHeight - this.headerFilterHeight;
           this.els.output.style.minHeight = `${viewportMin}px`;
@@ -3827,7 +3756,6 @@
             stats: { matching, onlyFile1, onlyFile2 },
           };
         }
-
 
         #buildRowModels(data) {
           const S = Comparer.CellStatus;
@@ -3878,12 +3806,10 @@
           return models;
         }
 
-
         static #cellPasses(f, token) {
           if (typeof token === "string") return TableManager.#isSel(f, token);
           return TableManager.#isSel(f, token[0]) || TableManager.#isSel(f, token[1]);
         }
-
 
         clearOutput() {
           this.els.output.style.minHeight = "";
@@ -3907,13 +3833,11 @@
           }
         }
 
-
         clearStatus() {
           if (!this.els.status) return;
           this.els.status.replaceChildren();
           this.els.status.style.visibility = "hidden";
         }
-
 
         #createNewStatus(data) {
           this.els.status.replaceChildren();
@@ -3985,7 +3909,6 @@
             cbO2: cbO2
           };
         }
-
 
         #createTableHeader(headers, uniqueValuesMap, hasEmptyArray, options) {
           const thead = document.createElement("thead");
@@ -4167,8 +4090,6 @@
           return thead;
         }
 
-
-
         expandAllColumns() {
           const table = this.currentTable;
           if (!table) return;
@@ -4187,7 +4108,6 @@
           this.updateVirtualRows();
           this.#updateExpandButtonVisibility();
         }
-
 
         #extractUniqueAndEmptyValues(colCount, data) {
           const uniqueValuesMap = Array.from({ length: colCount }, () => new Set());
@@ -4265,7 +4185,6 @@
           return { uniqueValuesMap, hasEmptyArray };
         }
 
-
         #getElements() {
           this.els.output = document.getElementById("output");
           this.els.globalSearch = document.getElementById("meta_search_placeholder");
@@ -4277,7 +4196,6 @@
           this.els.expandAllColsBtn = document.getElementById("expand-all-cols-btn");
         }
 
-
         getHtmlForExport(asTable = true, customTitle = "exceldiff", isSingleView = false, meta = {}) {
           const outputEl = this.els.output;
           if (!outputEl?.innerHTML.trim()) {
@@ -4287,11 +4205,10 @@
           const esc = Utility.escapeHTML;
           const txtAll = t["filter_all"];
           const txtEmpty = t["filter_empty"];
-          const scriptTagStart = "<scr" + "ipt>";
-          const scriptTagEnd = "</scr" + "ipt>";
+          const scriptTagStart = "  <scr" + "ipt>";
+          const scriptTagEnd = "  </scr" + "ipt>";
 
-
-	  let pageCss = document.querySelector("head style")?.textContent || "";
+	        let pageCss = document.querySelector("head style")?.textContent || "";
           const allowedSelectors = [
             /:root/, /body/, /html/, /table/, /th/, /td/, /tr/,
             /#output/, /\.custom-table/, /\.col-toggle-btn/, /\.column-collapsed/,
@@ -4299,101 +4216,103 @@
             /\.search-/, /#search-/, /#status/, /\.sort-/, /\.table-filter-/, /\.toolbar-/,
             /font-face/
           ];
-
+          
           pageCss = pageCss
             .split(/(?<=\})/)
+            .map(rule => {
+              return rule.replace(/^[\r\n]+|[\r\n]+$/g, '');
+            })
             .filter(rule => {
+              if (!rule.trim()) return false;
               const selector = rule.split('{')[0].trim().toLowerCase();
               if (!selector) return false;
               return allowedSelectors.some(regex => regex.test(selector));
             })
-            .join("\n")
-            .replace(/\n\s*\n+/g, "\n\n");
-
+            .join("\n");
           const exportCss = `
-            body.export-page { opacity: 1; padding-bottom: 40px; }
-            .export-page .app-header { margin-bottom: 0; }
-            tr {
-                contain: layout style;
-            }
-            .export-subtitle { align-items: center; display: inline-flex; flex-wrap: wrap; gap: 6px; }
-            .export-subtitle .vs { color: var(--text-subtle); }
-            .export-subtitle .file-tag { font-weight: 600; }
-            .export-meta { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-            #export-visible-count { color: var(--text-color); font-weight: 650; }
-            #export-total-count { color: var(--text-color); font-weight: 550; }
-            .export-page .search-status-wrapper {
-              top: 0;
-              height: 60px;
-              padding: 12px 0 8px 0;
-              flex-wrap: nowrap;
-              align-items: center;
-            }
-            .export-page .custom-table thead {
-              top: 60px;
-              box-shadow: 0 -1px 0 var(--bg-sticky);
-            }
-            .toolbar-buttons {
-              display: inline-flex;
-              align-items: center;
-              gap: 10px;
-            }
-            #export-reset-col-order-btn {
-              background: none;
-              border: none;
-              color: #999;
-              cursor: pointer;
-              font-size: 14px;
-              font-weight: normal;
-              padding: 0;
-            }
-            #export-expand-all-cols-btn {
-              background: #e5e5e5;
-              border: 1px solid #ccc;
-              border-radius: 6px;
-              color: #777;
-              cursor: pointer;
-              font-size: 11px;
-              font-weight: bold;
-              padding: 2px 6px;
-              line-height: 1;
-              user-select: none;
-              transition: all 0.15s ease-in-out;
-              display: inline-block;
-            }
-            .dropdown-search-wrapper {
-              position: sticky;
-              top: 0;
-              z-index: 10;
-              background: #fff;
-              display: flex;
-              align-items: center;
-              margin: 0;
-              padding: 4px;
-              width: 100%;
-              box-sizing: border-box;
-            }
-            .dropdown-search-input {
-              width: 100%;
-              padding: 3px 18px 3px 5px;
-              font-size: 11px;
-              border: 1px solid var(--border-color);
-              border-radius: 6px;
-              box-sizing: border-box;
-              outline: none;
-            }
-            .dropdown-search-clear {
-              position: absolute;
-              right: 20px;
-              cursor: pointer;
-              font-size: 12px;
-              color: #999;
-              display: none;
-              user-select: none;
-            }
+ 
+      body.export-page { opacity: 1; padding-bottom: 40px; }
+      .export-page .app-header { margin-bottom: 0; }
+      tr {
+          contain: layout style;
+      }
+      .export-subtitle { align-items: center; display: inline-flex; flex-wrap: wrap; gap: 6px; }
+      .export-subtitle .vs { color: var(--text-subtle); }
+      .export-subtitle .file-tag { font-weight: 600; }
+      .export-meta { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+      #export-visible-count { color: var(--text-color); font-weight: 650; }
+      #export-total-count { color: var(--text-color); font-weight: 550; }
+      .export-page .search-status-wrapper {
+        top: 0;
+        height: 60px;
+        padding: 12px 0 8px 0;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      .export-page .custom-table thead {
+        top: 60px;
+        box-shadow: 0 -1px 0 var(--bg-sticky);
+      }
+      .toolbar-buttons {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #export-reset-col-order-btn {
+        background: none;
+        border: none;
+        color: #999;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: normal;
+        padding: 0;
+      }
+      #export-expand-all-cols-btn {
+        background: #e5e5e5;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        color: #777;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: bold;
+        padding: 2px 6px;
+        line-height: 1;
+        user-select: none;
+        transition: all 0.15s ease-in-out;
+        display: inline-block;
+      }
+      .dropdown-search-wrapper {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        margin: 0;
+        padding: 4px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .dropdown-search-input {
+        width: 100%;
+        padding: 3px 18px 3px 5px;
+        font-size: 11px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-sizing: border-box;
+        outline: none;
+      }
+      .dropdown-search-clear {
+        position: absolute;
+        right: 20px;
+        cursor: pointer;
+        font-size: 12px;
+        color: #999;
+        display: none;
+        user-select: none;
+      }
             `;
 
-          const appHeader = "";
           const htmlHeaderStart = [
             `<!DOCTYPE html>`,
             `<html lang="${this.lang}">`,
@@ -4551,25 +4470,30 @@
           return [
             htmlHeaderStart,
             `<body class="is-ready export-page">`,
-            `<div class="page-wrapper">`,
-            appHeader,
-            `  <div class="search-section-container">`,
-            `    <div class="search-status-wrapper"><div class="search-status-inner">`,
-            `      <div id="search-container"><div class="search-wrapper">`,
-            `        <input type="text" id="export-search-input" class="search-input" placeholder="${esc(t["meta_search_placeholder"])}" aria-label="${esc(t["meta_search_placeholder"])}">`,
-            `        <span id="export-search-clear" class="search-clear-btn" role="button" title="${esc(t.tip_clear_search)}" aria-label="${esc(t.tip_clear_search)}">&times;</span>`,
-            `      </div></div>`,
-            `      <div id="status">${statusContent}</div>`,
-            `      <div class="toolbar-buttons">`,
-            `        <button type="button" id="export-reset-col-order-btn" class="hidden icon-button" title="${esc(t.tip_reset_columns)}" aria-label="${esc(t.tip_reset_columns)}">← →</button>`,
-            `        <button type="button" id="export-expand-all-cols-btn" class="hidden icon-button" title="${esc(t.tip_expand_columns)}" aria-label="${esc(t.tip_expand_columns)}">+</button>`,
+            `  <div class="page-wrapper">`,
+            `    <div class="search-section-container">`,
+            `      <div class="search-status-wrapper">`,
+            `        <div class="search-status-inner">`,
+            `          <div id="search-container">`,
+            `            <div class="search-wrapper">`,
+            `              <input type="text" id="export-search-input" class="search-input" placeholder="${esc(t["meta_search_placeholder"])}" aria-label="${esc(t["meta_search_placeholder"])}">`,
+            `              <span id="export-search-clear" class="search-clear-btn" role="button" title="${esc(t.tip_clear_search)}" aria-label="${esc(t.tip_clear_search)}">&times;</span>`,
+            `            </div>`,
+            `          </div>`,
+            `          <div id="status">${statusContent}</div>`,
+            `          <div class="toolbar-buttons">`,
+            `            <button type="button" id="export-reset-col-order-btn" class="hidden icon-button" title="${esc(t.tip_reset_columns)}" aria-label="${esc(t.tip_reset_columns)}">← →</button>`,
+            `            <button type="button" id="export-expand-all-cols-btn" class="hidden icon-button" title="${esc(t.tip_expand_columns)}" aria-label="${esc(t.tip_expand_columns)}">+</button>`,
+            `          </div>`,
+            `        </div>`,
             `      </div>`,
-            `    </div></div>`,
-            `    <div class="bottom-container"><div id="output" class="output">`,
+            `      <div class="bottom-container">`,
+            `        <div id="output" class="output">`,
             table.outerHTML,
-            `    </div></div>`,
+            `        </div>`,
+            `      </div>`,
+            `    </div>`,
             `  </div>`,
-            `</div>`,
             scriptTagStart,
             interactiveScript,
             scriptTagEnd,
@@ -4578,747 +4502,737 @@
           ].join("\n");
         }
 
-
          #getExportInteractiveScript(rowsLength, tipCollapse, tipMoveLeft, tipMoveRight) {
           return `
- 
-            var currentSearchQuery = "";
-            var rtf = { matching: true, onlyFile1: true, onlyFile2: true };
+      var currentSearchQuery = "";
+      var rtf = { matching: true, onlyFile1: true, onlyFile2: true };
 
-            function exporthighlightNodeText(node, term) {
-              if (!node || !term) return;
-              if (node.nodeType === Node.TEXT_NODE) {
-                const text = node.textContent;
-                const regex = new RegExp("(" + term.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&") + ")", "gi");
-                const parts = text.split(regex);
-                if (parts.length > 1) {
-                  const fragment = document.createDocumentFragment();
-                  parts.forEach((part) => {
-                    if (part.toLowerCase() === term.toLowerCase()) {
-                      const span = document.createElement("span");
-                      span.className = "search-highlight";
-                      span.textContent = part;
-                      fragment.appendChild(span);
-                    } else {
-                      fragment.appendChild(document.createTextNode(part));
-                    }
-                  });
-                  node.parentNode.replaceChild(fragment, node);
-                }
-              } else if (node.nodeType === Node.ELEMENT_NODE && node.nodeName !== "SCRIPT" && node.nodeName !== "STYLE") {
-                Array.from(node.childNodes).forEach((child) => exporthighlightNodeText(child, term));
-              }
-            }
-
-            function exporthandleRowHighlighting(row) {
-              row.classList.toggle("highlighted-row");
-            }
-
-            function exporttoggleColumnCollapse(th, table) {
-              const originalIndex = th.dataset.originalIndex;
-              const originalWidth = parseFloat(th.style.width) || 250;
-              const isCollapsed = th.classList.toggle('column-collapsed');
-              const toggleBtn = th.querySelector('.col-toggle-btn');
-
-              if (toggleBtn) {
-                toggleBtn.innerHTML = isCollapsed ? '+' : '−';
-                const columnName = th.querySelector('.sort-trigger')?.textContent?.trim() || '';
-                toggleBtn.title = isCollapsed ? columnName : '${tipCollapse}';
-              }
-
-              if (!table) return;
-              const filterRow = table.querySelector("thead tr.table-filter-row");
-              if (filterRow) {
-                const filterCell = filterRow.querySelector('td[data-original-index="' + originalIndex + '"]');
-                if (filterCell) {
-                  filterCell.classList.toggle('column-collapsed', isCollapsed);
-                }
-              }
-
-              const tbody = table.tBodies[0];
-              if (tbody) {
-                const cells = tbody.querySelectorAll('td[data-original-index="' + originalIndex + '"]');
-                cells.forEach(cell => {
-                  cell.classList.toggle('column-collapsed', isCollapsed);
-                });
-              }
-
-              const deltaWidth = originalWidth - 10;
-              const currentTableWidth = parseFloat(table.style.width) || table.offsetWidth;
-              if (isCollapsed) {
-                table.style.width = (currentTableWidth - deltaWidth) + "px";
+      function exporthighlightNodeText(node, term) {
+        if (!node || !term) return;
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          const regex = new RegExp("(" + term.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&") + ")", "gi");
+          const parts = text.split(regex);
+          if (parts.length > 1) {
+            const fragment = document.createDocumentFragment();
+            parts.forEach((part) => {
+              if (part.toLowerCase() === term.toLowerCase()) {
+                const span = document.createElement("span");
+                span.className = "search-highlight";
+                span.textContent = part;
+                fragment.appendChild(span);
               } else {
-                table.style.width = (currentTableWidth + deltaWidth) + "px";
+                fragment.appendChild(document.createTextNode(part));
               }
-
-              const currentlyCollapsed = table.querySelectorAll('th.column-collapsed').length;
-              if (currentlyCollapsed > 0) {
-                table.style.minWidth = '0';
-              } else {
-                table.style.minWidth = '';
-              }
-              exportUpdateExpandButtonVisibility(table);
-            }
-
-            function exporthandleColumnHighlighting(header, table) {
-              const columnIndex = header.cellIndex;
-              const isAlreadyHighlighted = header.classList.contains("highlighted-column");
-              const action = isAlreadyHighlighted ? "remove" : "add";
-              header.classList[action]("highlighted-column");
-
-              const filterRow = table.querySelector("thead tr.table-filter-row");
-              if (filterRow && filterRow.cells[columnIndex]) {
-                filterRow.cells[columnIndex].classList[action]("highlighted-column");
-              }
-
-              const tbody = table.tBodies[0];
-              if (tbody) {
-                for (let i = 0; i < tbody.rows.length; i++) {
-                  const cell = tbody.rows[i].cells[columnIndex];
-                  if (cell) {
-                    cell.classList[action]("highlighted-column");
-                  }
-                }
-              }
-            }
-
-            function exportMoveColumn(table, colIndex, direction) {
-              const newIndex = colIndex + direction;
-              table.querySelectorAll("tr").forEach((row) => {
-                const cells = Array.from(row.children);
-                const cellToMove = cells[colIndex];
-                const targetCell = cells[newIndex];
-                if (direction === -1) {
-                  row.insertBefore(cellToMove, targetCell);
-                } else {
-                  row.insertBefore(cellToMove, targetCell.nextSibling);
-                }
-              });
-              exportUpdateMoveButtonsState(table);
-              exportUpdateResetButtonVisibility(table);
-            }
-
-            function exportUpdateMoveButtonsState(table) {
-              const headers = table.querySelector("thead tr:first-child").children;
-              const numCols = headers.length;
-              Array.from(headers).forEach((th, index) => {
-                const leftBtn = th.querySelector(".move-col-left");
-                const rightBtn = th.querySelector(".move-col-right");
-                if (leftBtn) {
-                  leftBtn.classList.toggle("disabled", index === 0);
-                  leftBtn.title = "${tipMoveLeft}";
-                }
-                if (rightBtn) {
-                  rightBtn.classList.toggle("disabled", index === numCols - 1);
-                  rightBtn.title = "${tipMoveRight}";
-                }
-              });
-            }
-
-            function exportResetColumnOrder(table) {
-              table.querySelectorAll("tr").forEach((row) => {
-                const cells = Array.from(row.children).sort(
-                  (a, b) => parseInt(a.dataset.originalIndex, 10) - parseInt(b.dataset.originalIndex, 10)
-                );
-                row.replaceChildren(...cells);
-              });
-              exportUpdateMoveButtonsState(table);
-              exportUpdateResetButtonVisibility(table);
-            }
-
-            function exportUpdateResetButtonVisibility(table) {
-              const btn = document.getElementById("export-reset-col-order-btn");
-              if (!btn) return;
-              const headers = table.querySelector("thead tr:first-child").children;
-              const isDefault = Array.from(headers).every((th, index) => parseInt(th.dataset.originalIndex, 10) === index);
-              btn.classList.toggle("hidden", isDefault);
-            }
-
-            function exportExpandAllColumns(table) {
-              const collapsedHeaders = table.querySelectorAll("th.column-collapsed");
-              collapsedHeaders.forEach((th) => {
-                th.classList.remove("column-collapsed");
-                const toggleBtn = th.querySelector(".col-toggle-btn");
-                if (toggleBtn) {
-                  toggleBtn.innerHTML = "−";
-                  toggleBtn.title = "${tipCollapse}";
-                }
-              });
-
-              table.querySelectorAll(".table-filter-cell.column-collapsed").forEach((td) => {
-                td.classList.remove("column-collapsed");
-              });
-
-              table.querySelectorAll("td.column-collapsed").forEach((cell) => {
-                cell.classList.remove("column-collapsed");
-              });
-
-              table.style.minWidth = "";
-              exportUpdateExpandButtonVisibility(table);
-            }
-
-            function exportUpdateExpandButtonVisibility(table) {
-              const btn = document.getElementById('export-expand-all-cols-btn');
-              if (!btn) return;
-              const hasCollapsed = table.querySelector('th.column-collapsed') !== null;
-              btn.classList.toggle('hidden', !hasCollapsed);
-            }
-
-            function exporthandleColumnSorting(header, table) {
-              const tbody = table.querySelector("tbody");
-              if (!tbody) return;
-
-              const columnIndex = Array.from(header.parentNode.children).indexOf(header);
-              const rows = Array.from(tbody.querySelectorAll("tr"));
-
-              let currentSort = header.dataset.sort || "none";
-              let nextSort = currentSort === "asc" ? "desc" : currentSort === "desc" ? "none" : "asc";
-
-              document.querySelectorAll("th").forEach((th) => {
-                if (th !== header) {
-                  th.dataset.sort = "none";
-                  const otherIcon = th.querySelector(".sort-icon");
-                  if (otherIcon) otherIcon.remove();
-                }
-              });
-              header.dataset.sort = nextSort;
-
-              let sortIcon = header.querySelector(".sort-icon");
-              if (!sortIcon && nextSort !== "none") {
-                sortIcon = document.createElement("span");
-                sortIcon.className = "sort-icon";
-                header.querySelector(".sort-trigger").appendChild(sortIcon);
-              }
-
-              if (nextSort === "none") {
-                if (sortIcon) sortIcon.remove();
-                rows.sort((a, b) => {
-                  const idxA = parseInt(a.dataset.origIndex || a.getAttribute("data-orig-index") || 0, 10);
-                  const idxB = parseInt(b.dataset.origIndex || b.getAttribute("data-orig-index") || 0, 10);
-                  return idxA - idxB;
-                });
-              } else {
-                sortIcon.innerHTML =
-                  nextSort === "asc"
-
-                    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-                    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
-                    'style="width: 1em; height: 1em; display: inline-block; vertical-align: middle; margin-left: 4px;">' +
-                    '<polyline points="18 15 12 9 6 15"></polyline>' +
-                    '</svg>'
-
-                    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-                    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
-                    'style="width: 1em; height: 1em; display: inline-block; vertical-align: middle; margin-left: 4px;">' +
-                    '<polyline points="6 9 12 15 18 9"></polyline>' +
-                    '</svg>';
-
-
-
-                const headerIsInFile1 = header.innerHTML.includes("highlight-first");
-                const isAsc = nextSort === "asc";
-                const modifier = isAsc ? 1 : -1;
-
-                rows.sort((a, b) => {
-                  const cellA = a.children[columnIndex];
-                  const cellB = b.children[columnIndex];
-
-                  let valA = "";
-                  let valB = "";
-
-                  if (cellA) {
-                    if (cellA.dataset.cachedOldVal !== undefined || cellA.dataset.cachedNewVal !== undefined) {
-                      valA = headerIsInFile1
-                        ? cellA.dataset.cachedOldVal || cellA.dataset.cachedNewVal || ""
-                        : cellA.dataset.cachedNewVal || cellA.dataset.cachedOldVal || "";
-                    } else {
-                      valA = cellA.dataset.cachedVal ?? "";
-                    }
-                  }
-                  if (cellB) {
-                    if (cellB.dataset.cachedOldVal !== undefined || cellB.dataset.cachedNewVal !== undefined) {
-                      valB = headerIsInFile1
-                        ? cellB.dataset.cachedOldVal || cellB.dataset.cachedNewVal || ""
-                        : cellB.dataset.cachedNewVal || cellB.dataset.cachedOldVal || "";
-                    } else {
-                      valB = cellB.dataset.cachedVal ?? "";
-                    }
-                  }
-
-                  const exportLang = document.documentElement.lang || "en";
-                  return valA.trim().localeCompare(valB.trim(), exportLang, { numeric: true, sensitivity: "base" }) * modifier;
-                });
-              }
-
-              rows.forEach((row) => tbody.appendChild(row));
-              const exportControls = document.querySelector(".search-status-wrapper");
-              const offset = exportControls ? exportControls.offsetHeight + 50 : 100;
-              const target = Math.max(0, table.offsetTop - offset);
-              if (window.scrollY > target) {
-                window.scrollTo({
-                  top: target,
-                  left: window.scrollX,
-                  behavior: "auto",
-                });
-              }
-            }
-
-
-            function exportextractValuesFromCell(cell, valuesSet) {
-              if (!cell || !valuesSet) return;
-              const oldVal = cell.dataset.cachedOldVal;
-              const newVal = cell.dataset.cachedNewVal;
-              if (oldVal !== undefined || newVal !== undefined) {
-                if (oldVal) valuesSet.add(oldVal);
-                if (newVal) valuesSet.add(newVal);
-                if (!oldVal && !newVal) valuesSet.add("empty");
-              } else {
-                const val = cell.dataset.cachedVal ?? "";
-                valuesSet.add(val || "empty");
-              }
-            }
-
-            function exportdoesCellMatchFilter(cell, selectedValues) {
-              const oldVal = cell.dataset.cachedOldVal;
-              const newVal = cell.dataset.cachedNewVal;
-              if (oldVal !== undefined || newVal !== undefined) {
-                const hasEmptyMatch = selectedValues.has("empty") && (!oldVal || !newVal);
-                return hasEmptyMatch || selectedValues.has(oldVal) || selectedValues.has(newVal);
-              }
-              const cellText = cell.dataset.cachedVal ?? "";
-              return selectedValues.has(cellText || "empty");
-            }
-
-            function exportupdateColumnDropdowns(table, activeDropdown) {
-              const headerCells = Array.from(table.tHead.querySelectorAll("tr:nth-child(2) td"));
-              const allRows = Array.from(table.tBodies[0].rows);
-
-              const activeSearchInput = document.activeElement;
-              const isSearchingInDropdown = activeSearchInput && activeSearchInput.classList.contains("dropdown-search-input");
-
-              const activeFilters = headerCells
-                .map((td, index) => {
-                  const scrollContainer = td.querySelector(".table-filter-scroll-container");
-                  if (!scrollContainer) return null;
-
-                  const allCheckbox = scrollContainer.querySelector('.filter-option-checkbox[value="select-all"]');
-                  const isActive = allCheckbox && !allCheckbox.checked;
-
-                  scrollContainer.classList.toggle("filter-active", isActive);
-
-                  if (isActive) {
-                    const checkedCbs = Array.from(scrollContainer.querySelectorAll(".filter-option-checkbox:checked"));
-                    const v = new Set(checkedCbs.map((cb) => (cb.value === "select-empty" ? "empty" : cb.value)));
-                    return { colIndex: index, selectedValues: v };
-                  }
-                  return null;
-                })
-                .filter(Boolean);
-
-              for (let i = 0; i < headerCells.length; i++) {
-                const scrollContainer = headerCells[i].querySelector(".table-filter-scroll-container");
-                if (!scrollContainer) continue;
-
-                if (isSearchingInDropdown && activeDropdown && scrollContainer !== activeDropdown) {
-                  continue;
-                }
-
-                let optionsToShow = new Set();
-                const otherFilters = activeFilters.filter((f) => f.colIndex !== i);
-                for (const row of allRows) {
-                  let matches = true;
-                  const rowType = row.dataset.rowType || "matching";
-
-                  if (
-                    (rowType === "onlyFile1" && !rtf.onlyFile1) ||
-                    (rowType === "onlyFile2" && !rtf.onlyFile2) ||
-                    (rowType === "matching" && !rtf.matching)
-                  ) {
-                    matches = false;
-                  }
-
-                  if (matches && currentSearchQuery) {
-                    if (!row.textContent.toLowerCase().includes(currentSearchQuery)) {
-                      matches = false;
-                    }
-                  }
-
-                  if (matches) {
-                    for (const filter of otherFilters) {
-                      if (!exportdoesCellMatchFilter(row.children[filter.colIndex], filter.selectedValues)) {
-                        matches = false;
-                        break;
-                      }
-                    }
-                  }
-
-                  if (matches) {
-                    exportextractValuesFromCell(row.children[i], optionsToShow);
-                  }
-                }
-
-                const searchInput = scrollContainer.querySelector(".dropdown-search-input");
-                const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
-
-                const optionRows = scrollContainer.querySelectorAll(".filter-option-row");
-                optionRows.forEach((row) => {
-                  const cb = row._cb || row.querySelector(".filter-option-checkbox");
-                  if (!cb) return;
-                  const val = row._val || cb.value;
-                  const labelSpan = row._label || row.querySelector(".filter-option-label");
-
-                  if (labelSpan) {
-                    if (!labelSpan.dataset.originalText) {
-                      labelSpan.dataset.originalText = labelSpan.textContent;
-                    }
-                    labelSpan.textContent = labelSpan.dataset.originalText;
-                  }
-
-                  let shouldShow = false;
-                  if (val === "select-all") {
-                    shouldShow = true;
-                  } else if (val === "select-empty") {
-                    shouldShow = optionsToShow.has("empty");
-                  } else {
-                    shouldShow = optionsToShow.has(val);
-                  }
-
-                  if (shouldShow && query && val !== "select-all" && val !== "select-empty") {
-                    const originalText = labelSpan ? labelSpan.dataset.originalText : val;
-                    const lowerText = originalText.toLowerCase();
-                    if (!lowerText.includes(query)) {
-                      shouldShow = false;
-                    } else if (labelSpan) {
-                      const escapeHtml = (s) =>
-                        String(s).replace(
-                          /[&<>"']/g,
-                          (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[m]
-                        );
-                      const safeText = escapeHtml(originalText);
-                      const safeQuery = escapeHtml(query);
-                      const escapedQuery = safeQuery.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&");
-                      const regex = new RegExp("(" + escapedQuery + ")", "gi");
-                      labelSpan.innerHTML = safeText.replace(regex, '<span class="search-highlight">$1</span>');
-                    }
-                  }
-                  row.style.display = shouldShow ? "flex" : "none";
-                });
-              }
-            }
-
-            function exportfilterTable(table, activeDropdown) {
-              const headerCells = Array.from(table.tHead.querySelectorAll("tr:nth-child(2) td"));
-              const rows = Array.from(table.tBodies[0].rows);
-              const activeFilters = headerCells.map((td, index) => {
-                const scrollContainer = td.querySelector(".table-filter-scroll-container");
-                if (!scrollContainer) return null;
-                const allCheckbox = scrollContainer.querySelector('.filter-option-checkbox[value="select-all"]');
-                const isActive = !allCheckbox || !allCheckbox.checked;
-                scrollContainer.classList.toggle("filter-active", isActive);
-                if (isActive) {
-                  const checkedCbs = Array.from(scrollContainer.querySelectorAll(".filter-option-checkbox:checked"));
-                  const v = new Set(checkedCbs.map(cb => cb.value === "select-empty" ? "empty" : cb.value));
-                  return { colIndex: index, selectedValues: v };
-                }
-                return null;
-              }).filter(Boolean);
-
-              let visibleCount = 0;
-              let countMatching = 0;
-              let countOnly1 = 0;
-              let countOnly2 = 0;
-
-              rows.forEach(row => {
-                let isVisible = true;
-                const rowType = row.dataset.rowType || "matching";
-                if ((rowType === "onlyFile1" && !rtf.onlyFile1) ||
-                    (rowType === "onlyFile2" && !rtf.onlyFile2) ||
-                    (rowType === "matching" && !rtf.matching)) {
-                  isVisible = false;
-                }
-                if (isVisible && currentSearchQuery) {
-                  const rowText = row.textContent.toLowerCase();
-                  if (!rowText.includes(currentSearchQuery)) {
-                    isVisible = false;
-                  }
-                }
-                if (isVisible) {
-                  for (const filter of activeFilters) {
-                    if (!exportdoesCellMatchFilter(row.children[filter.colIndex], filter.selectedValues)) {
-                      isVisible = false;
-                      break;
-                    }
-                  }
-                }
-                row.style.display = isVisible ? "" : "none";
-                if (isVisible) {
-                  visibleCount++;
-                  if (rowType === "onlyFile1") countOnly1++;
-                  else if (rowType === "onlyFile2") countOnly2++;
-                  else countMatching++;
-                }
-              });
-
-              const elVis = document.getElementById("export-visible-count");
-              if (elVis) elVis.textContent = visibleCount;
-              const elM = document.getElementById("export-count-matching");
-              if (elM) elM.textContent = countMatching;
-              const elO1 = document.getElementById("export-count-only1");
-              if (elO1) elO1.textContent = countOnly1;
-              const elO2 = document.getElementById("export-count-only2");
-              if (elO2) elO2.textContent = countOnly2;
-              exportupdateColumnDropdowns(table, activeDropdown);
-            }
-
-            document.addEventListener('DOMContentLoaded', function() {
-              const table = document.querySelector("table");
-              if (!table) return;
-              const rows = Array.from(table.tBodies[0].rows);
-              const elTotal = document.getElementById("export-total-count");
-              if (elTotal) elTotal.textContent = rows.length;
-
-              let initO1 = 0, initO2 = 0, initM = 0;
-              rows.forEach(row => {
-                const type = row.dataset.rowType || "matching";
-                if (type === "onlyFile1") initO1++;
-                else if (type === "onlyFile2") initO2++;
-                else initM++;
-              });
-
-              const setupDisable = (filterName, count, lblId) => {
-                if (count === 0) {
-                  const cb = document.querySelector(\`.status-filter-checkbox[data-filter="\${filterName}"]\`);
-                  if (cb) {
-                    cb.disabled = true;
-                    cb.checked = false;
-                    rtf[filterName] = false;
-                  }
-                  const lbl = document.getElementById(lblId);
-                  if (lbl) lbl.classList.add("is-disabled");
-                }
-              };
-
-              setupDisable("onlyFile1", initO1, "export-lbl-only1");
-              setupDisable("onlyFile2", initO2, "export-lbl-only2");
-              setupDisable("matching", initM, "export-lbl-matching");
-
-              document.querySelectorAll(".status-filter-checkbox").forEach(cb => {
-                cb.addEventListener("change", e => {
-                  const filterType = e.target.dataset.filter;
-                  if (filterType) {
-                    rtf[filterType] = e.target.checked;
-                    exportfilterTable(table, null);
-                  }
-                });
-              });
-
-              const searchInput = document.getElementById("export-search-input");
-              const searchClear = document.getElementById("export-search-clear");
-              if (searchInput && searchClear) {
-                let searchTimeout;
-                searchInput.addEventListener("input", e => {
-                  searchClear.style.display = searchInput.value.length > 0 ? "block" : "none";
-                  clearTimeout(searchTimeout);
-                  searchTimeout = setTimeout(() => {
-                    currentSearchQuery = searchInput.value.toLowerCase().trim();
-                    table.querySelectorAll("tbody td").forEach(td => {
-                      td.querySelectorAll(".search-highlight").forEach(span => {
-                        span.replaceWith(document.createTextNode(span.textContent));
-                      });
-                      td.normalize();
-                      if (currentSearchQuery) {
-                        exporthighlightNodeText(td, currentSearchQuery);
-                      }
-                    });
-                    exportfilterTable(table, null);
-                  }, 200);
-                });
-
-                searchInput.addEventListener("keydown", e => {
-                  if (e.key === "Escape") {
-                    searchInput.value = "";
-                    searchClear.style.display = "none";
-                    currentSearchQuery = "";
-                    table.querySelectorAll("tbody td").forEach(td => {
-                      td.querySelectorAll(".search-highlight").forEach(span => {
-                        span.replaceWith(document.createTextNode(span.textContent));
-                      });
-                      td.normalize();
-                    });
-                    exportfilterTable(table, null);
-                    searchInput.blur();
-                  }
-                });
-
-                searchClear.addEventListener("click", () => {
-                  searchInput.value = "";
-                  searchClear.style.display = "none";
-                  currentSearchQuery = "";
-                  table.querySelectorAll("tbody td").forEach(td => {
-                    td.querySelectorAll(".search-highlight").forEach(span => {
-                      span.replaceWith(document.createTextNode(span.textContent));
-                    });
-                    td.normalize();
-                  });
-                  exportfilterTable(table, null);
-                });
-              }
-
-              table.tHead.addEventListener("keydown", e => {
-                if (e.target.classList.contains("dropdown-search-input")) {
-                  e.stopPropagation();
-                }
-              });
-
-              table.tHead.addEventListener("input", e => {
-                if (e.target.classList.contains("dropdown-search-input")) {
-                  const input = e.target;
-                  const clearBtn = input.nextElementSibling;
-                  if (clearBtn) {
-                    clearBtn.style.display = input.value ? "block" : "none";
-                  }
-                  exportupdateColumnDropdowns(table, input.closest(".table-filter-scroll-container"));
-                }
-              });
-
-              table.tHead.addEventListener("click", e => {
-                if (e.target.classList.contains("dropdown-search-clear")) {
-                  const clearBtn = e.target;
-                  const input = clearBtn.previousElementSibling;
-                  if (input) {
-                    input.value = "";
-                    clearBtn.style.display = "none";
-                    input.focus();
-                    exportupdateColumnDropdowns(table, null);
-                  }
-                  e.stopPropagation();
-                  return;
-                }
-              });
-
-              table.tHead.addEventListener("change", e => {
-                if (e.target.classList.contains("filter-option-checkbox")) {
-                  const cb = e.target;
-                  const scrollContainer = cb.closest(".table-filter-scroll-container");
-                  if (!scrollContainer) return;
-                  const checkboxes = Array.from(scrollContainer.querySelectorAll(".filter-option-checkbox"));
-                  const allCheckbox = checkboxes.find(c => c.value === "select-all");
-                  if (!allCheckbox) return;
-                  if (cb === allCheckbox) {
-                    checkboxes.forEach(c => {
-                      if (c !== allCheckbox) {
-                        c.checked = allCheckbox.checked;
-                      }
-                    });
-                  } else {
-                    if (!cb.checked) {
-                      allCheckbox.checked = false;
-                    } else {
-                      const allOthersChecked = checkboxes.every(c => c === allCheckbox || c.checked);
-                      if (allOthersChecked) allCheckbox.checked = true;
-                    }
-                  }
-                  scrollContainer.classList.toggle("filter-active", !allCheckbox.checked);
-                  exportfilterTable(table, scrollContainer);
-                }
-              });
-
-              table.tHead.addEventListener("click", e => {
-                if (e.target.classList.contains("dropdown-search-input") || e.target.classList.contains("dropdown-search-clear") || e.target.closest(".dropdown-search-wrapper")) return;
-                const cb = e.target.closest(".filter-option-checkbox");
-                const label = e.target.closest(".filter-option-label");
-                const row = e.target.closest(".filter-option-row");
-                if (row && !cb && e.target.tagName !== "INPUT") {
-                  const targetCb = row.querySelector(".filter-option-checkbox");
-                  if (targetCb) {
-                    targetCb.checked = !targetCb.checked;
-                    targetCb.dispatchEvent(new Event("change", { bubbles: true }));
-                  }
-                  return;
-                }
-                if (e.target.tagName === "INPUT" || e.target.classList.contains("filter-option-label") || e.target.closest(".table-filter-scroll-container")) return;
-                const th = e.target.closest("th");
-                if (!th) return;
-                if (e.target.closest(".move-col-left")) {
-                  const colIndex = th.cellIndex;
-                  exportMoveColumn(table, colIndex, -1);
-                  return;
-                } else if (e.target.closest(".move-col-right")) {
-                  const colIndex = th.cellIndex;
-                  exportMoveColumn(table, colIndex, 1);
-                  return;
-                }
-                if (e.target.closest(".col-toggle-btn")) {
-                  exporttoggleColumnCollapse(th, table);
-                } else if (e.target.closest(".sort-trigger")) {
-                  exporthandleColumnSorting(th, table);
-                }
-              });
-
-              table.addEventListener("mousedown", (e) => {
-                if (e.detail > 1) {
-                  if (!e.target.closest(".table-filter-scroll-container")) {
-                    e.preventDefault();
-                  }
-                }
-              });
-
-              table.tHead.addEventListener("dblclick", e => {
-                if (e.target.tagName === "INPUT" || e.target.classList.contains("filter-option-label") || e.target.closest(".table-filter-scroll-container")) return;
-                const th = e.target.closest("th");
-                if (!th) return;
-                if (!e.target.closest(".sort-trigger")) {
-                  exporthandleColumnHighlighting(th, table);
-                }
-              });
-
-              if (table.tBodies[0]) {
-                table.tBodies[0].addEventListener("dblclick", (event) => {
-                  const tr = event.target.closest("tr");
-                  if (tr) {
-                    exporthandleRowHighlighting(tr);
-                  }
-                });
-              }
-
-              const resetBtn = document.getElementById("export-reset-col-order-btn");
-              if (resetBtn) {
-                resetBtn.addEventListener("click", () => {
-                  exportResetColumnOrder(table);
-                });
-              }
-
-              const expandBtn = document.getElementById("export-expand-all-cols-btn");
-              if (expandBtn) {
-                expandBtn.addEventListener("click", () => {
-                  exportExpandAllColumns(table);
-                });
-              }
-
-              exportUpdateMoveButtonsState(table);
-              exportUpdateResetButtonVisibility(table);
-              exportUpdateExpandButtonVisibility(table);
-
-              [["export-visible-count", rows.length], ["export-count-only1", initO1], ["export-count-only2", initO2], ["export-count-matching", initM]].forEach(([id, n]) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = n;
-              });
             });
-          `;
+            node.parentNode.replaceChild(fragment, node);
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.nodeName !== "SCRIPT" && node.nodeName !== "STYLE") {
+          Array.from(node.childNodes).forEach((child) => exporthighlightNodeText(child, term));
+        }
+      }
+
+      function exporthandleRowHighlighting(row) {
+        row.classList.toggle("highlighted-row");
+      }
+
+      function exporttoggleColumnCollapse(th, table) {
+        const originalIndex = th.dataset.originalIndex;
+        const originalWidth = parseFloat(th.style.width) || 250;
+        const isCollapsed = th.classList.toggle('column-collapsed');
+        const toggleBtn = th.querySelector('.col-toggle-btn');
+
+        if (toggleBtn) {
+          toggleBtn.innerHTML = isCollapsed ? '+' : '−';
+          const columnName = th.querySelector('.sort-trigger')?.textContent?.trim() || '';
+          toggleBtn.title = isCollapsed ? columnName : '${tipCollapse}';
         }
 
+        if (!table) return;
+        const filterRow = table.querySelector("thead tr.table-filter-row");
+        if (filterRow) {
+          const filterCell = filterRow.querySelector('td[data-original-index="' + originalIndex + '"]');
+          if (filterCell) {
+            filterCell.classList.toggle('column-collapsed', isCollapsed);
+          }
+        }
 
+        const tbody = table.tBodies[0];
+        if (tbody) {
+          const cells = tbody.querySelectorAll('td[data-original-index="' + originalIndex + '"]');
+          cells.forEach(cell => {
+            cell.classList.toggle('column-collapsed', isCollapsed);
+          });
+        }
+
+        const deltaWidth = originalWidth - 10;
+        const currentTableWidth = parseFloat(table.style.width) || table.offsetWidth;
+        if (isCollapsed) {
+          table.style.width = (currentTableWidth - deltaWidth) + "px";
+        } else {
+          table.style.width = (currentTableWidth + deltaWidth) + "px";
+        }
+
+        const currentlyCollapsed = table.querySelectorAll('th.column-collapsed').length;
+        if (currentlyCollapsed > 0) {
+          table.style.minWidth = '0';
+        } else {
+          table.style.minWidth = '';
+        }
+        exportUpdateExpandButtonVisibility(table);
+      }
+
+      function exporthandleColumnHighlighting(header, table) {
+        const columnIndex = header.cellIndex;
+        const isAlreadyHighlighted = header.classList.contains("highlighted-column");
+        const action = isAlreadyHighlighted ? "remove" : "add";
+        header.classList[action]("highlighted-column");
+
+        const filterRow = table.querySelector("thead tr.table-filter-row");
+        if (filterRow && filterRow.cells[columnIndex]) {
+          filterRow.cells[columnIndex].classList[action]("highlighted-column");
+        }
+
+        const tbody = table.tBodies[0];
+        if (tbody) {
+          for (let i = 0; i < tbody.rows.length; i++) {
+            const cell = tbody.rows[i].cells[columnIndex];
+            if (cell) {
+              cell.classList[action]("highlighted-column");
+            }
+          }
+        }
+      }
+
+      function exportMoveColumn(table, colIndex, direction) {
+        const newIndex = colIndex + direction;
+        table.querySelectorAll("tr").forEach((row) => {
+          const cells = Array.from(row.children);
+          const cellToMove = cells[colIndex];
+          const targetCell = cells[newIndex];
+          if (direction === -1) {
+            row.insertBefore(cellToMove, targetCell);
+          } else {
+            row.insertBefore(cellToMove, targetCell.nextSibling);
+          }
+        });
+        exportUpdateMoveButtonsState(table);
+        exportUpdateResetButtonVisibility(table);
+      }
+
+      function exportUpdateMoveButtonsState(table) {
+        const headers = table.querySelector("thead tr:first-child").children;
+        const numCols = headers.length;
+        Array.from(headers).forEach((th, index) => {
+          const leftBtn = th.querySelector(".move-col-left");
+          const rightBtn = th.querySelector(".move-col-right");
+          if (leftBtn) {
+            leftBtn.classList.toggle("disabled", index === 0);
+            leftBtn.title = "${tipMoveLeft}";
+          }
+          if (rightBtn) {
+            rightBtn.classList.toggle("disabled", index === numCols - 1);
+            rightBtn.title = "${tipMoveRight}";
+          }
+        });
+      }
+
+      function exportResetColumnOrder(table) {
+        table.querySelectorAll("tr").forEach((row) => {
+          const cells = Array.from(row.children).sort(
+            (a, b) => parseInt(a.dataset.originalIndex, 10) - parseInt(b.dataset.originalIndex, 10)
+          );
+          row.replaceChildren(...cells);
+        });
+        exportUpdateMoveButtonsState(table);
+        exportUpdateResetButtonVisibility(table);
+      }
+
+      function exportUpdateResetButtonVisibility(table) {
+        const btn = document.getElementById("export-reset-col-order-btn");
+        if (!btn) return;
+        const headers = table.querySelector("thead tr:first-child").children;
+        const isDefault = Array.from(headers).every((th, index) => parseInt(th.dataset.originalIndex, 10) === index);
+        btn.classList.toggle("hidden", isDefault);
+      }
+
+      function exportExpandAllColumns(table) {
+        const collapsedHeaders = table.querySelectorAll("th.column-collapsed");
+        collapsedHeaders.forEach((th) => {
+          th.classList.remove("column-collapsed");
+          const toggleBtn = th.querySelector(".col-toggle-btn");
+          if (toggleBtn) {
+            toggleBtn.innerHTML = "−";
+            toggleBtn.title = "${tipCollapse}";
+          }
+        });
+
+        table.querySelectorAll(".table-filter-cell.column-collapsed").forEach((td) => {
+          td.classList.remove("column-collapsed");
+        });
+
+        table.querySelectorAll("td.column-collapsed").forEach((cell) => {
+          cell.classList.remove("column-collapsed");
+        });
+
+        table.style.minWidth = "";
+        exportUpdateExpandButtonVisibility(table);
+      }
+
+      function exportUpdateExpandButtonVisibility(table) {
+        const btn = document.getElementById('export-expand-all-cols-btn');
+        if (!btn) return;
+        const hasCollapsed = table.querySelector('th.column-collapsed') !== null;
+        btn.classList.toggle('hidden', !hasCollapsed);
+      }
+
+      function exporthandleColumnSorting(header, table) {
+        const tbody = table.querySelector("tbody");
+        if (!tbody) return;
+
+        const columnIndex = Array.from(header.parentNode.children).indexOf(header);
+        const rows = Array.from(tbody.querySelectorAll("tr"));
+
+        let currentSort = header.dataset.sort || "none";
+        let nextSort = currentSort === "asc" ? "desc" : currentSort === "desc" ? "none" : "asc";
+
+        document.querySelectorAll("th").forEach((th) => {
+          if (th !== header) {
+            th.dataset.sort = "none";
+            const otherIcon = th.querySelector(".sort-icon");
+            if (otherIcon) otherIcon.remove();
+          }
+        });
+        header.dataset.sort = nextSort;
+
+        let sortIcon = header.querySelector(".sort-icon");
+        if (!sortIcon && nextSort !== "none") {
+          sortIcon = document.createElement("span");
+          sortIcon.className = "sort-icon";
+          header.querySelector(".sort-trigger").appendChild(sortIcon);
+        }
+
+        if (nextSort === "none") {
+          if (sortIcon) sortIcon.remove();
+          rows.sort((a, b) => {
+            const idxA = parseInt(a.dataset.origIndex || a.getAttribute("data-orig-index") || 0, 10);
+            const idxB = parseInt(b.dataset.origIndex || b.getAttribute("data-orig-index") || 0, 10);
+            return idxA - idxB;
+          });
+        } else {
+          sortIcon.innerHTML =
+            nextSort === "asc"
+
+              ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+              'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
+              'style="width: 1em; height: 1em; display: inline-block; vertical-align: middle; margin-left: 4px;">' +
+              '<polyline points="18 15 12 9 6 15"></polyline>' +
+              '</svg>'
+
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+              'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
+              'style="width: 1em; height: 1em; display: inline-block; vertical-align: middle; margin-left: 4px;">' +
+              '<polyline points="6 9 12 15 18 9"></polyline>' +
+              '</svg>';
+
+          const headerIsInFile1 = header.innerHTML.includes("highlight-first");
+          const isAsc = nextSort === "asc";
+          const modifier = isAsc ? 1 : -1;
+
+          rows.sort((a, b) => {
+            const cellA = a.children[columnIndex];
+            const cellB = b.children[columnIndex];
+
+            let valA = "";
+            let valB = "";
+
+            if (cellA) {
+              if (cellA.dataset.cachedOldVal !== undefined || cellA.dataset.cachedNewVal !== undefined) {
+                valA = headerIsInFile1
+                  ? cellA.dataset.cachedOldVal || cellA.dataset.cachedNewVal || ""
+                  : cellA.dataset.cachedNewVal || cellA.dataset.cachedOldVal || "";
+              } else {
+                valA = cellA.dataset.cachedVal ?? "";
+              }
+            }
+            if (cellB) {
+              if (cellB.dataset.cachedOldVal !== undefined || cellB.dataset.cachedNewVal !== undefined) {
+                valB = headerIsInFile1
+                  ? cellB.dataset.cachedOldVal || cellB.dataset.cachedNewVal || ""
+                  : cellB.dataset.cachedNewVal || cellB.dataset.cachedOldVal || "";
+              } else {
+                valB = cellB.dataset.cachedVal ?? "";
+              }
+            }
+
+            const exportLang = document.documentElement.lang || "en";
+            return valA.trim().localeCompare(valB.trim(), exportLang, { numeric: true, sensitivity: "base" }) * modifier;
+          });
+        }
+
+        rows.forEach((row) => tbody.appendChild(row));
+        const exportControls = document.querySelector(".search-status-wrapper");
+        const offset = exportControls ? exportControls.offsetHeight + 50 : 100;
+        const target = Math.max(0, table.offsetTop - offset);
+        if (window.scrollY > target) {
+          window.scrollTo({
+            top: target,
+            left: window.scrollX,
+            behavior: "auto",
+          });
+        }
+      }
+
+      function exportextractValuesFromCell(cell, valuesSet) {
+        if (!cell || !valuesSet) return;
+        const oldVal = cell.dataset.cachedOldVal;
+        const newVal = cell.dataset.cachedNewVal;
+        if (oldVal !== undefined || newVal !== undefined) {
+          if (oldVal) valuesSet.add(oldVal);
+          if (newVal) valuesSet.add(newVal);
+          if (!oldVal && !newVal) valuesSet.add("empty");
+        } else {
+          const val = cell.dataset.cachedVal ?? "";
+          valuesSet.add(val || "empty");
+        }
+      }
+
+      function exportdoesCellMatchFilter(cell, selectedValues) {
+        const oldVal = cell.dataset.cachedOldVal;
+        const newVal = cell.dataset.cachedNewVal;
+        if (oldVal !== undefined || newVal !== undefined) {
+          const hasEmptyMatch = selectedValues.has("empty") && (!oldVal || !newVal);
+          return hasEmptyMatch || selectedValues.has(oldVal) || selectedValues.has(newVal);
+        }
+        const cellText = cell.dataset.cachedVal ?? "";
+        return selectedValues.has(cellText || "empty");
+      }
+
+      function exportupdateColumnDropdowns(table, activeDropdown) {
+        const headerCells = Array.from(table.tHead.querySelectorAll("tr:nth-child(2) td"));
+        const allRows = Array.from(table.tBodies[0].rows);
+
+        const activeSearchInput = document.activeElement;
+        const isSearchingInDropdown = activeSearchInput && activeSearchInput.classList.contains("dropdown-search-input");
+
+        const activeFilters = headerCells
+          .map((td, index) => {
+            const scrollContainer = td.querySelector(".table-filter-scroll-container");
+            if (!scrollContainer) return null;
+
+            const allCheckbox = scrollContainer.querySelector('.filter-option-checkbox[value="select-all"]');
+            const isActive = allCheckbox && !allCheckbox.checked;
+
+            scrollContainer.classList.toggle("filter-active", isActive);
+
+            if (isActive) {
+              const checkedCbs = Array.from(scrollContainer.querySelectorAll(".filter-option-checkbox:checked"));
+              const v = new Set(checkedCbs.map((cb) => (cb.value === "select-empty" ? "empty" : cb.value)));
+              return { colIndex: index, selectedValues: v };
+            }
+            return null;
+          })
+          .filter(Boolean);
+
+        for (let i = 0; i < headerCells.length; i++) {
+          const scrollContainer = headerCells[i].querySelector(".table-filter-scroll-container");
+          if (!scrollContainer) continue;
+
+          if (isSearchingInDropdown && activeDropdown && scrollContainer !== activeDropdown) {
+            continue;
+          }
+
+          let optionsToShow = new Set();
+          const otherFilters = activeFilters.filter((f) => f.colIndex !== i);
+          for (const row of allRows) {
+            let matches = true;
+            const rowType = row.dataset.rowType || "matching";
+
+            if (
+              (rowType === "onlyFile1" && !rtf.onlyFile1) ||
+              (rowType === "onlyFile2" && !rtf.onlyFile2) ||
+              (rowType === "matching" && !rtf.matching)
+            ) {
+              matches = false;
+            }
+
+            if (matches && currentSearchQuery) {
+              if (!row.textContent.toLowerCase().includes(currentSearchQuery)) {
+                matches = false;
+              }
+            }
+
+            if (matches) {
+              for (const filter of otherFilters) {
+                if (!exportdoesCellMatchFilter(row.children[filter.colIndex], filter.selectedValues)) {
+                  matches = false;
+                  break;
+                }
+              }
+            }
+
+            if (matches) {
+              exportextractValuesFromCell(row.children[i], optionsToShow);
+            }
+          }
+
+          const searchInput = scrollContainer.querySelector(".dropdown-search-input");
+          const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+          const optionRows = scrollContainer.querySelectorAll(".filter-option-row");
+          optionRows.forEach((row) => {
+            const cb = row._cb || row.querySelector(".filter-option-checkbox");
+            if (!cb) return;
+            const val = row._val || cb.value;
+            const labelSpan = row._label || row.querySelector(".filter-option-label");
+
+            if (labelSpan) {
+              if (!labelSpan.dataset.originalText) {
+                labelSpan.dataset.originalText = labelSpan.textContent;
+              }
+              labelSpan.textContent = labelSpan.dataset.originalText;
+            }
+
+            let shouldShow = false;
+            if (val === "select-all") {
+              shouldShow = true;
+            } else if (val === "select-empty") {
+              shouldShow = optionsToShow.has("empty");
+            } else {
+              shouldShow = optionsToShow.has(val);
+            }
+
+            if (shouldShow && query && val !== "select-all" && val !== "select-empty") {
+              const originalText = labelSpan ? labelSpan.dataset.originalText : val;
+              const lowerText = originalText.toLowerCase();
+              if (!lowerText.includes(query)) {
+                shouldShow = false;
+              } else if (labelSpan) {
+                const escapeHtml = (s) =>
+                  String(s).replace(
+                    /[&<>"']/g,
+                    (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[m]
+                  );
+                const safeText = escapeHtml(originalText);
+                const safeQuery = escapeHtml(query);
+                const escapedQuery = safeQuery.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&");
+                const regex = new RegExp("(" + escapedQuery + ")", "gi");
+                labelSpan.innerHTML = safeText.replace(regex, '<span class="search-highlight">$1</span>');
+              }
+            }
+            row.style.display = shouldShow ? "flex" : "none";
+          });
+        }
+      }
+
+      function exportfilterTable(table, activeDropdown) {
+        const headerCells = Array.from(table.tHead.querySelectorAll("tr:nth-child(2) td"));
+        const rows = Array.from(table.tBodies[0].rows);
+        const activeFilters = headerCells.map((td, index) => {
+          const scrollContainer = td.querySelector(".table-filter-scroll-container");
+          if (!scrollContainer) return null;
+          const allCheckbox = scrollContainer.querySelector('.filter-option-checkbox[value="select-all"]');
+          const isActive = !allCheckbox || !allCheckbox.checked;
+          scrollContainer.classList.toggle("filter-active", isActive);
+          if (isActive) {
+            const checkedCbs = Array.from(scrollContainer.querySelectorAll(".filter-option-checkbox:checked"));
+            const v = new Set(checkedCbs.map(cb => cb.value === "select-empty" ? "empty" : cb.value));
+            return { colIndex: index, selectedValues: v };
+          }
+          return null;
+        }).filter(Boolean);
+
+        let visibleCount = 0;
+        let countMatching = 0;
+        let countOnly1 = 0;
+        let countOnly2 = 0;
+
+        rows.forEach(row => {
+          let isVisible = true;
+          const rowType = row.dataset.rowType || "matching";
+          if ((rowType === "onlyFile1" && !rtf.onlyFile1) ||
+              (rowType === "onlyFile2" && !rtf.onlyFile2) ||
+              (rowType === "matching" && !rtf.matching)) {
+            isVisible = false;
+          }
+          if (isVisible && currentSearchQuery) {
+            const rowText = row.textContent.toLowerCase();
+            if (!rowText.includes(currentSearchQuery)) {
+              isVisible = false;
+            }
+          }
+          if (isVisible) {
+            for (const filter of activeFilters) {
+              if (!exportdoesCellMatchFilter(row.children[filter.colIndex], filter.selectedValues)) {
+                isVisible = false;
+                break;
+              }
+            }
+          }
+          row.style.display = isVisible ? "" : "none";
+          if (isVisible) {
+            visibleCount++;
+            if (rowType === "onlyFile1") countOnly1++;
+            else if (rowType === "onlyFile2") countOnly2++;
+            else countMatching++;
+          }
+        });
+
+        const elVis = document.getElementById("export-visible-count");
+        if (elVis) elVis.textContent = visibleCount;
+        const elM = document.getElementById("export-count-matching");
+        if (elM) elM.textContent = countMatching;
+        const elO1 = document.getElementById("export-count-only1");
+        if (elO1) elO1.textContent = countOnly1;
+        const elO2 = document.getElementById("export-count-only2");
+        if (elO2) elO2.textContent = countOnly2;
+        exportupdateColumnDropdowns(table, activeDropdown);
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const table = document.querySelector("table");
+        if (!table) return;
+        const rows = Array.from(table.tBodies[0].rows);
+        const elTotal = document.getElementById("export-total-count");
+        if (elTotal) elTotal.textContent = rows.length;
+
+        let initO1 = 0, initO2 = 0, initM = 0;
+        rows.forEach(row => {
+          const type = row.dataset.rowType || "matching";
+          if (type === "onlyFile1") initO1++;
+          else if (type === "onlyFile2") initO2++;
+          else initM++;
+        });
+
+        const setupDisable = (filterName, count, lblId) => {
+          if (count === 0) {
+            const cb = document.querySelector(\`.status-filter-checkbox[data-filter="\${filterName}"]\`);
+            if (cb) {
+              cb.disabled = true;
+              cb.checked = false;
+              rtf[filterName] = false;
+            }
+            const lbl = document.getElementById(lblId);
+            if (lbl) lbl.classList.add("is-disabled");
+          }
+        };
+
+        setupDisable("onlyFile1", initO1, "export-lbl-only1");
+        setupDisable("onlyFile2", initO2, "export-lbl-only2");
+        setupDisable("matching", initM, "export-lbl-matching");
+
+        document.querySelectorAll(".status-filter-checkbox").forEach(cb => {
+          cb.addEventListener("change", e => {
+            const filterType = e.target.dataset.filter;
+            if (filterType) {
+              rtf[filterType] = e.target.checked;
+              exportfilterTable(table, null);
+            }
+          });
+        });
+
+        const searchInput = document.getElementById("export-search-input");
+        const searchClear = document.getElementById("export-search-clear");
+        if (searchInput && searchClear) {
+          let searchTimeout;
+          searchInput.addEventListener("input", e => {
+            searchClear.style.display = searchInput.value.length > 0 ? "block" : "none";
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+              currentSearchQuery = searchInput.value.toLowerCase().trim();
+              table.querySelectorAll("tbody td").forEach(td => {
+                td.querySelectorAll(".search-highlight").forEach(span => {
+                  span.replaceWith(document.createTextNode(span.textContent));
+                });
+                td.normalize();
+                if (currentSearchQuery) {
+                  exporthighlightNodeText(td, currentSearchQuery);
+                }
+              });
+              exportfilterTable(table, null);
+            }, 200);
+          });
+
+          searchInput.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+              searchInput.value = "";
+              searchClear.style.display = "none";
+              currentSearchQuery = "";
+              table.querySelectorAll("tbody td").forEach(td => {
+                td.querySelectorAll(".search-highlight").forEach(span => {
+                  span.replaceWith(document.createTextNode(span.textContent));
+                });
+                td.normalize();
+              });
+              exportfilterTable(table, null);
+              searchInput.blur();
+            }
+          });
+
+          searchClear.addEventListener("click", () => {
+            searchInput.value = "";
+            searchClear.style.display = "none";
+            currentSearchQuery = "";
+            table.querySelectorAll("tbody td").forEach(td => {
+              td.querySelectorAll(".search-highlight").forEach(span => {
+                span.replaceWith(document.createTextNode(span.textContent));
+              });
+              td.normalize();
+            });
+            exportfilterTable(table, null);
+          });
+        }
+
+        table.tHead.addEventListener("keydown", e => {
+          if (e.target.classList.contains("dropdown-search-input")) {
+            e.stopPropagation();
+          }
+        });
+
+        table.tHead.addEventListener("input", e => {
+          if (e.target.classList.contains("dropdown-search-input")) {
+            const input = e.target;
+            const clearBtn = input.nextElementSibling;
+            if (clearBtn) {
+              clearBtn.style.display = input.value ? "block" : "none";
+            }
+            exportupdateColumnDropdowns(table, input.closest(".table-filter-scroll-container"));
+          }
+        });
+
+        table.tHead.addEventListener("click", e => {
+          if (e.target.classList.contains("dropdown-search-clear")) {
+            const clearBtn = e.target;
+            const input = clearBtn.previousElementSibling;
+            if (input) {
+              input.value = "";
+              clearBtn.style.display = "none";
+              input.focus();
+              exportupdateColumnDropdowns(table, null);
+            }
+            e.stopPropagation();
+            return;
+          }
+        });
+
+        table.tHead.addEventListener("change", e => {
+          if (e.target.classList.contains("filter-option-checkbox")) {
+            const cb = e.target;
+            const scrollContainer = cb.closest(".table-filter-scroll-container");
+            if (!scrollContainer) return;
+            const checkboxes = Array.from(scrollContainer.querySelectorAll(".filter-option-checkbox"));
+            const allCheckbox = checkboxes.find(c => c.value === "select-all");
+            if (!allCheckbox) return;
+            if (cb === allCheckbox) {
+              checkboxes.forEach(c => {
+                if (c !== allCheckbox) {
+                  c.checked = allCheckbox.checked;
+                }
+              });
+            } else {
+              if (!cb.checked) {
+                allCheckbox.checked = false;
+              } else {
+                const allOthersChecked = checkboxes.every(c => c === allCheckbox || c.checked);
+                if (allOthersChecked) allCheckbox.checked = true;
+              }
+            }
+            scrollContainer.classList.toggle("filter-active", !allCheckbox.checked);
+            exportfilterTable(table, scrollContainer);
+          }
+        });
+
+        table.tHead.addEventListener("click", e => {
+          if (e.target.classList.contains("dropdown-search-input") || e.target.classList.contains("dropdown-search-clear") || e.target.closest(".dropdown-search-wrapper")) return;
+          const cb = e.target.closest(".filter-option-checkbox");
+          const label = e.target.closest(".filter-option-label");
+          const row = e.target.closest(".filter-option-row");
+          if (row && !cb && e.target.tagName !== "INPUT") {
+            const targetCb = row.querySelector(".filter-option-checkbox");
+            if (targetCb) {
+              targetCb.checked = !targetCb.checked;
+              targetCb.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            return;
+          }
+          if (e.target.tagName === "INPUT" || e.target.classList.contains("filter-option-label") || e.target.closest(".table-filter-scroll-container")) return;
+          const th = e.target.closest("th");
+          if (!th) return;
+          if (e.target.closest(".move-col-left")) {
+            const colIndex = th.cellIndex;
+            exportMoveColumn(table, colIndex, -1);
+            return;
+          } else if (e.target.closest(".move-col-right")) {
+            const colIndex = th.cellIndex;
+            exportMoveColumn(table, colIndex, 1);
+            return;
+          }
+          if (e.target.closest(".col-toggle-btn")) {
+            exporttoggleColumnCollapse(th, table);
+          } else if (e.target.closest(".sort-trigger")) {
+            exporthandleColumnSorting(th, table);
+          }
+        });
+
+        table.addEventListener("mousedown", (e) => {
+          if (e.detail > 1) {
+            if (!e.target.closest(".table-filter-scroll-container")) {
+              e.preventDefault();
+            }
+          }
+        });
+
+        table.tHead.addEventListener("dblclick", e => {
+          if (e.target.tagName === "INPUT" || e.target.classList.contains("filter-option-label") || e.target.closest(".table-filter-scroll-container")) return;
+          const th = e.target.closest("th");
+          if (!th) return;
+          if (!e.target.closest(".sort-trigger")) {
+            exporthandleColumnHighlighting(th, table);
+          }
+        });
+
+        if (table.tBodies[0]) {
+          table.tBodies[0].addEventListener("dblclick", (event) => {
+            const tr = event.target.closest("tr");
+            if (tr) {
+              exporthandleRowHighlighting(tr);
+            }
+          });
+        }
+
+        const resetBtn = document.getElementById("export-reset-col-order-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            exportResetColumnOrder(table);
+          });
+        }
+
+        const expandBtn = document.getElementById("export-expand-all-cols-btn");
+        if (expandBtn) {
+          expandBtn.addEventListener("click", () => {
+            exportExpandAllColumns(table);
+          });
+        }
+
+        exportUpdateMoveButtonsState(table);
+        exportUpdateResetButtonVisibility(table);
+        exportUpdateExpandButtonVisibility(table);
+
+        [["export-visible-count", rows.length], ["export-count-only1", initO1], ["export-count-only2", initO2], ["export-count-matching", initM]].forEach(([id, n]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = n;
+        });
+      });
+          `;
+        }
 
         getOriginalSearchTerm() {
           return this.els.globalSearch ? this.els.globalSearch.value.trim() : "";
         }
 
-
         getSearchTerm() {
           const searchInput = this.els.globalSearch;
           return searchInput ? searchInput.value.trim().toLowerCase() : "";
         }
-
 
         handleHeaderClick(header, eventTarget) {
           const colIndex = header.cellIndex;
@@ -5333,11 +5247,9 @@
           }
         }
 
-
         handleHeaderDoubleClick(header) {
           this.#toggleColumnHighlight(header, this.currentTable);
         }
-
 
         handleTableFilterChange(changedCheckbox, scrollContainer) {
           const f = this.filters[Number(scrollContainer.dataset.colIndex)];
@@ -5361,11 +5273,9 @@
           scrollContainer.classList.toggle("filter-active", !TableManager.#isAll(f));
         }
 
-
         highlightText(node, term) {
           this.#highlightNodeText(node, term);
         }
-
 
         #highlightNodeText(node, term) {
           if (!node || !term) return;
@@ -5400,16 +5310,13 @@
           return f.mode === "exclude" && f.set.size === 0;
         }
 
-
         #isOrderDefault() {
           return this.colOrder.every((c, i) => c === i);
         }
 
-
         static #isSel(f, token) {
           return f.mode === "exclude" ? !f.set.has(token) : f.set.has(token);
         }
-
 
         #materializeRow(m) {
           if (!this.rowTemplate) this.rowTemplate = document.createElement("tbody");
@@ -5425,7 +5332,6 @@
           return el;
         }
 
-
         #moveColumn(colIndex, direction) {
           if (!this.currentTable) return;
           const newIndex = colIndex + direction;
@@ -5438,12 +5344,10 @@
           this.#updateResetButtonVisibility();
         }
 
-
         #passesBase(m, state) {
           if (!state.singleView && !state.rtf[m.type]) return false;
           return !state.term || m.search.includes(state.term);
         }
-
 
         #prepareRow(m) {
           const el = m.el || this.#materializeRow(m);
@@ -5471,7 +5375,6 @@
           }
           return el;
         }
-
 
         #renderOptionList(col, keepLimit = false) {
           const f = this.filters[col];
@@ -5512,7 +5415,6 @@
           f.list.innerHTML = html;
         }
 
-
         renderTable(headers, data, options = {}) {
           this.clearOutput();
           const colCount = headers.length;
@@ -5542,7 +5444,6 @@
           this.#updateMoveButtonsState();
           this.#updateResetButtonVisibility();
         }
-
 
         refreshDropdowns(state, activeDropdown = null) {
           if (!this.filtersEnabled || this.filters.length === 0) return;
@@ -5574,7 +5475,6 @@
           }
         }
 
-
         renderText(headers, data, { includeEmptyLines, columnDelimiter, valueDelimiter }) {
           this.clearOutput();
           this.currentTable = null;
@@ -5591,7 +5491,7 @@
           if (includeEmptyLines && data.length > 0) {
             fragment.appendChild(document.createElement("br"));
           }
-
+          
           const lineElements = [];
           for (let r = 0; r < data.length; r++) {
             const lineDiv = this.#renderTextLine(data[r], columnDelimiter, valueDelimiter);
@@ -5615,7 +5515,6 @@
           this.els.output.appendChild(fragment);
           this.els.searchContainer?.classList.remove("hidden");
         }
-
 
         #renderTextHeader(headers, columnDelimiter) {
           const headerEl = document.createElement("div");
@@ -5642,7 +5541,6 @@
           headerEl.innerHTML = headerHtmls.join(columnDelimiter);
           return headerEl;
         }
-
 
         #renderTextLine(row, columnDelimiter, valueDelimiter) {
           const rowParts = new Array(row.length);
@@ -5682,7 +5580,6 @@
           return lineDiv;
         }
 
-
         renderStatus(data) {
           if (!this.els.status) return;
           this.els.status.style.visibility = "visible";
@@ -5694,7 +5591,6 @@
             this.#createNewStatus(data);
           }
         }
-
 
         reset() {
           this.clearStatus();
@@ -5714,7 +5610,6 @@
           }
         }
 
-
         resetColumnOrder() {
           if (!this.currentTable) return;
           this.colOrder.sort((a, b) => a - b);
@@ -5724,7 +5619,6 @@
           this.#updateMoveButtonsState();
           this.#updateResetButtonVisibility();
         }
-
 
         #resetTableState() {
           this.allVirtualRows = [];
@@ -5743,7 +5637,6 @@
           this.spacerTop = null;
           this.spacerBottom = null;
         }
-
 
         #rowHtml(m) {
           const S = Comparer.CellStatus;
@@ -5777,13 +5670,11 @@
           return html + "</tr>";
         }
 
-
         setStatus(html = "") {
           if (!this.els.status) return;
           this.els.status.innerHTML = html;
           this.els.status.style.visibility = html ? "visible" : "hidden";
         }
-
 
         setFilterRowVisibility(visible) {
           this.filtersEnabled = visible;
@@ -5791,7 +5682,6 @@
             this.currentFilterRow.style.display = visible ? "table-row" : "none";
           }
         }
-
 
         #showMoreOptions(col) {
           const f = this.filters[col];
@@ -5808,7 +5698,6 @@
           return token === E ? "" : token;
         }
 
-
         #syncHeaderOrder() {
           const thead = this.currentTable?.tHead;
           if (!thead) return;
@@ -5818,7 +5707,6 @@
             for (const c of this.colOrder) tr.appendChild(byOrig[c]);
           }
         }
-
 
         toggleColumnCollapse(th) {
           const table = this.currentTable;
@@ -5845,7 +5733,6 @@
           this.#updateExpandButtonVisibility();
         }
 
-
         #toggleColumnHighlight(header, table) {
           if (!table) return;
           const col = Number(header.dataset.originalIndex);
@@ -5857,11 +5744,9 @@
           this.updateVirtualRows();
         }
 
-
         #tokenOf(f, cb) {
           return cb.value === "select-empty" ? TableManager.EMPTY : f.values[Number(cb.value)];
         }
-
 
         #updateExistingStatus(data) {
           if (this.statusEls) {
@@ -5906,13 +5791,11 @@
           }
         }
 
-
         #updateExpandButtonVisibility() {
           if (!this.els.expandAllColsBtn) return;
           const hasCollapsed = this.currentTable && this.currentTable.querySelector('th.column-collapsed') !== null;
           this.els.expandAllColsBtn.classList.toggle('hidden', !hasCollapsed);
         }
-
 
         #updateMoveButtonsState() {
           if (!this.currentTable) return;
@@ -5927,12 +5810,10 @@
           });
         }
 
-
         #updateResetButtonVisibility() {
           if (!this.els.resetColOrderBtn) return;
           this.els.resetColOrderBtn.classList.toggle('hidden', this.#isOrderDefault());
         }
-
 
         updateVirtualRows(forceMeasure = false, forceStartAtZero = false) {
           const table = this.currentTable;
@@ -6007,7 +5888,6 @@
           tbody.replaceChildren(fragment);
           this.renderedRows = rendered;
         }
-
       }
 
       class View {
@@ -6022,7 +5902,6 @@
           this.#updateTranslations();
         }
 
-
         clearWarnings() {
           this.els.warnings.replaceChildren();
           this.els.warnings.style.display = "none";
@@ -6031,7 +5910,6 @@
             this.els.searchStatusWrapper.classList.remove("hidden");
           }
         }
-
 
         showWarning(context, messageKey, details = "") {
           const colorClass = context === "file1" ? "highlight-first" : "highlight-second";
@@ -6057,7 +5935,6 @@
             }
           }
         }
-
 
         displayCheckboxes(headers, targetContainer, namePrefix, selectedIndices = [], otherHeaders = []) {
           if (!targetContainer) return;
@@ -6110,7 +5987,6 @@
             fragment.appendChild(wrapper);
           }
 
-
           if (namePrefix === "file1-col" || namePrefix === "file2-col") {
             const toggleCheckbox = document.createElement("input");
             toggleCheckbox.type = "checkbox";
@@ -6129,7 +6005,6 @@
           }
           targetContainer.replaceChildren(fragment);
         }
-
 
         #getElements() {
           this.els.activateFilter = document.getElementById("activate-filter");
@@ -6167,11 +6042,9 @@
           );
         }
 
-
         isColumnFilterActive() {
           return Boolean(this.els.activateFilter?.checked);
         }
-
 
         reset(isSoftReset = false) {
           if (!isSoftReset) {
@@ -6198,14 +6071,12 @@
           this.els.unifyDates.checked = true;
         }
 
-
         updateFileName(fileInputId, fileName) {
           const span = this.els[`${fileInputId}Name`];
           if (span) {
             span.textContent = fileName || this.tr[this.lang].file_none_selected;
           }
         }
-
 
         #updateTranslations() {
           const t = this.tr[this.lang];
@@ -6233,7 +6104,6 @@
               }
           });
         }
-
       }
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -6241,7 +6111,6 @@
       });
 
     </script>
-
 
      
 <script>
